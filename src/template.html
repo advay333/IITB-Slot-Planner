@@ -1506,6 +1506,7 @@
     </div>
 
     <div class="toolbar-actions">
+      <button class="btn btn-danger-ghost" id="resetAllBtn" title="Reset courses, filters, views, and saved preferences to default state">↺ Reset</button>
       <button class="btn" id="themeToggleBtn" title="Switch Light / Dark theme">🌙 Dark</button>
 
       <div class="dropdown" id="exportDropdown">
@@ -1534,7 +1535,7 @@
           </button>
           <div class="dropdown-divider"></div>
           <button class="dropdown-item" id="resetPlanBtn" style="color:var(--danger);">
-            <span>🗑️ Clear All Selections</span>
+            <span>↺ Reset to Default State</span>
           </button>
         </div>
       </div>
@@ -3284,6 +3285,53 @@
         renderStage();
       }
 
+      function resetToDefaultState() {
+        const hasCourses = state.plannedIds.size > 0 || state.finalIds.size > 0;
+        if (hasCourses && !confirm("Reset the planner to its default state? This will clear all Final and Planned courses, active filters, and saved preferences.")) {
+          return;
+        }
+
+        state.plannedIds.clear();
+        state.finalIds.clear();
+        state.theme = "light";
+        state.activeView = "timetable";
+        state.halfView = "all";
+        state.planMode = "buckets";
+        state.bucketScope = "active";
+        state.openPopover = null;
+
+        const f = state.filters;
+        f.query = "";
+        f.scope = "all";
+        f.hideClashes = false;
+        f.hideCandidateOverlaps = false;
+        f.depts.clear();
+        f.slots.clear();
+        f.subslots.clear();
+        f.categories.clear();
+        f.courseTypes.clear();
+        f.divTypes.clear();
+        f.durations.clear();
+
+        document.getElementById("searchInput").value = "";
+        document.getElementById("searchClearBtn").style.display = "none";
+        document.getElementById("detailModalBackdrop").classList.remove("open");
+        document.querySelectorAll("#halfFilterSeg .seg-btn").forEach((b) =>
+          b.classList.toggle("active", b.dataset.half === "all")
+        );
+
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {
+          console.warn("Could not clear localStorage:", e);
+        }
+
+        document.getElementById("courseList").scrollTop = 0;
+        document.getElementById("stageContent").scrollTop = 0;
+        renderAll();
+        showToast("Reset planner to default state.");
+      }
+
       // Wire Event Listeners
       function initEvents() {
         document.getElementById("datasetMetaSub").textContent =
@@ -3325,19 +3373,8 @@
             e.target.value = "";
           }
         };
-        document.getElementById("resetPlanBtn").onclick = () => {
-          if (state.plannedIds.size === 0 && state.finalIds.size === 0) {
-            showToast("Your plan is already empty.");
-            return;
-          }
-          if (confirm("Clear all Final and Planned course selections?")) {
-            state.plannedIds.clear();
-            state.finalIds.clear();
-            saveState();
-            renderAll();
-            showToast("Cleared all selections.");
-          }
-        };
+        document.getElementById("resetAllBtn").onclick = resetToDefaultState;
+        document.getElementById("resetPlanBtn").onclick = resetToDefaultState;
 
         // Search input
         const searchInput = document.getElementById("searchInput");
