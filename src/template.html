@@ -1,0 +1,3313 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="build-created-at" content="__BUILD_CREATED_AT__" />
+  <title>Course &amp; Slot Planner — __SEMESTER_TITLE__</title>
+  <style>
+    :root {
+      --bg-app: #f4f6fb;
+      --bg-panel: #ffffff;
+      --bg-subtle: #eef2f9;
+      --bg-hover: #e5ebf6;
+      --bg-input: #ffffff;
+      --border: #dce3f0;
+      --border-strong: #c2cde2;
+      --text-main: #131b2e;
+      --text-secondary: #4a5670;
+      --text-muted: #76839e;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --accent-text: #1e40af;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
+      --gold-border: #f59e0b;
+      --success: #059669;
+      --success-soft: #d1fae5;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --grid-line: #e6ecf5;
+      --lunch-bg: repeating-linear-gradient(
+        -45deg,
+        rgba(148, 163, 184, 0.07),
+        rgba(148, 163, 184, 0.07) 6px,
+        rgba(148, 163, 184, 0.14) 6px,
+        rgba(148, 163, 184, 0.14) 12px
+      );
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.16);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-app: #0b101d;
+      --bg-panel: #131b2e;
+      --bg-subtle: #1a253d;
+      --bg-hover: #23304f;
+      --bg-input: #0f1626;
+      --border: #26334d;
+      --border-strong: #37486b;
+      --text-main: #f1f5f9;
+      --text-secondary: #b4c0d8;
+      --text-muted: #7f8ea9;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.18);
+      --accent-text: #93c5fd;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.18);
+      --gold-border: #f59e0b;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.18);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.2);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.18);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.16);
+      --grid-line: #1f2b44;
+      --lunch-bg: repeating-linear-gradient(
+        -45deg,
+        rgba(148, 163, 184, 0.04),
+        rgba(148, 163, 184, 0.04) 6px,
+        rgba(148, 163, 184, 0.09) 6px,
+        rgba(148, 163, 184, 0.09) 12px
+      );
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.45;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-shrink: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-titles h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sem-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .stat-chip .num {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-chip.final-stat .num {
+      color: var(--gold);
+    }
+
+    .stat-chip.clash-ok {
+      background: var(--success-soft);
+      border-color: transparent;
+      color: var(--success);
+    }
+
+    .stat-chip.clash-warn {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+      cursor: pointer;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 11.5px;
+    }
+
+    .btn-danger-ghost {
+      color: var(--danger);
+    }
+
+    .btn-danger-ghost:hover {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    /* Dropdown Menu */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      min-width: 230px;
+      padding: 6px;
+      display: none;
+      z-index: 100;
+    }
+
+    .dropdown.open .dropdown-menu {
+      display: block;
+    }
+
+    .dropdown-item {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dropdown-item:hover {
+      background: var(--bg-subtle);
+    }
+
+    .dropdown-item small {
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    .dropdown-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 5px 0;
+    }
+
+    /* Main Split Workspace */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 450px 1fr;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Left Sidebar: Course Browser & Filters */
+    .sidebar {
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .search-box {
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 32px 8px 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      color: var(--text-muted);
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 14px;
+      padding: 2px 4px;
+      display: none;
+    }
+
+    .quick-toggles {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .scope-tabs {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 2px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .scope-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .scope-tab.active {
+      background: var(--bg-panel);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .clash-filter-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .clash-filter-label input {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Filter Drawer / Panel */
+    .filters-panel {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+      flex-shrink: 0;
+      max-height: 270px;
+      overflow-y: auto;
+    }
+
+    .filters-panel.collapsed {
+      max-height: none;
+    }
+
+    .filters-panel.collapsed .filters-body {
+      display: none;
+    }
+
+    .filters-header {
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .filters-header:hover {
+      background: var(--bg-hover);
+    }
+
+    .filters-body {
+      padding: 4px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .filter-group-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .f-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-secondary);
+      padding: 2.5px 7.5px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .f-chip:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+
+    .f-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .f-chip .cnt {
+      font-size: 10px;
+      opacity: 0.75;
+      font-weight: 500;
+    }
+
+    .subslot-box {
+      margin-top: 5px;
+      padding: 6px 8px;
+      background: var(--bg-panel);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      display: none;
+    }
+
+    .subslot-box.visible {
+      display: block;
+    }
+
+    .results-bar {
+      padding: 6px 14px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-panel);
+      flex-shrink: 0;
+    }
+
+    .link-btn {
+      border: none;
+      background: none;
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .link-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Course List */
+    .course-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .course-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 10px 11px;
+      transition: box-shadow 0.14s, border-color 0.14s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .course-card:hover {
+      box-shadow: var(--shadow-sm);
+      border-color: var(--border-strong);
+    }
+
+    .course-card.in-plan {
+      background: var(--bg-subtle);
+    }
+
+    .course-card.is-final {
+      border-color: var(--gold-border);
+      box-shadow: 0 0 0 1px var(--gold-border);
+    }
+
+    .cc-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cc-code-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .cc-code {
+      font-weight: 800;
+      font-size: 13.5px;
+      color: var(--text-main);
+      letter-spacing: -0.2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-slot {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .badge-div-minor {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .badge-div-sec {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .badge-half {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .badge-cat-stem {
+      background: rgba(14, 165, 233, 0.14);
+      color: #0284c7;
+    }
+
+    html[data-theme="dark"] .badge-cat-stem {
+      color: #38bdf8;
+    }
+
+    .badge-cat-hasmed {
+      background: rgba(236, 72, 153, 0.14);
+      color: #db2777;
+    }
+
+    html[data-theme="dark"] .badge-cat-hasmed {
+      color: #f472b6;
+    }
+
+    .badge-cat-adv {
+      background: rgba(139, 92, 246, 0.14);
+      color: #6d28d9;
+    }
+
+    html[data-theme="dark"] .badge-cat-adv {
+      color: #c4b5fd;
+    }
+
+    .badge-type {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .badge-rest {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--gold);
+    }
+
+    .cc-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .cc-meta {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .cc-clash-note {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 4px;
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .cc-compat-note {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 4px;
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .cc-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 2px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cc-btn-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-plan.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-final.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    /* Right Stage */
+    .stage {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+      background: var(--bg-app);
+    }
+
+    .stage-nav {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .view-tabs {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      gap: 3px;
+    }
+
+    .view-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.14s;
+    }
+
+    .view-tab.active {
+      background: var(--bg-panel);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .view-tab .pill-cnt {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--bg-hover);
+      color: var(--text-secondary);
+    }
+
+    .view-tab.active .pill-cnt {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .sub-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .seg-control {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 2px;
+      border-radius: var(--radius-sm);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-panel);
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stage-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px 28px;
+    }
+
+    /* Weekly Timetable Grid */
+    .tt-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .tt-scroll {
+      overflow-x: auto;
+    }
+
+    .tt-grid-wrap {
+      min-width: 760px;
+      padding: 12px 14px 16px;
+    }
+
+    .tt-header-row {
+      display: grid;
+      grid-template-columns: 64px repeat(11, 1fr);
+      margin-bottom: 6px;
+      position: relative;
+    }
+
+    .tt-time-labels {
+      position: relative;
+      height: 22px;
+      margin-left: 64px;
+    }
+
+    .tt-time-mark {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .tt-day-row {
+      display: flex;
+      border-top: 1px solid var(--border);
+      min-height: 90px;
+    }
+
+    .tt-day-row:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tt-day-label {
+      width: 64px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-subtle);
+      border-right: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .tt-day-track {
+      flex: 1;
+      position: relative;
+      min-height: 92px;
+    }
+
+    .tt-vline {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--grid-line);
+      pointer-events: none;
+    }
+
+    .tt-lunch-band {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: var(--lunch-bg);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tt-lunch-band span {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      opacity: 0.6;
+      transform: rotate(-90deg);
+    }
+
+    .tt-block {
+      position: absolute;
+      border-radius: 7px;
+      padding: 5px 7px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.12s, box-shadow 0.12s;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      border: 1.5px solid transparent;
+    }
+
+    .tt-block:hover {
+      z-index: 15;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .tt-block.is-candidate {
+      border-style: dashed;
+      opacity: 0.86;
+    }
+
+    .tt-block.is-clash {
+      border: 2px solid var(--danger) !important;
+      box-shadow: 0 0 0 2px var(--danger-soft);
+    }
+
+    .tt-b-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .tt-b-name {
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      opacity: 0.92;
+    }
+
+    .tt-b-foot {
+      font-size: 9.8px;
+      font-weight: 600;
+      opacity: 0.84;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tt-mini-tag {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.78);
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    .tt-clash-tag {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* Empty State */
+    .empty-banner {
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      background: var(--bg-panel);
+      margin-bottom: 16px;
+    }
+
+    .empty-banner h3 {
+      font-size: 15px;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .empty-banner p {
+      font-size: 12.5px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Unscheduled & Summary Sections */
+    .section-box {
+      margin-top: 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .unsched-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 10px;
+    }
+
+    .unsched-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Summary Table */
+    .summary-table-wrap {
+      overflow-x: auto;
+    }
+
+    table.summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .summary-table th,
+    .summary-table td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-table th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+    }
+
+    .color-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* Planning Board (Multi-Course Slot Buckets) */
+    .planning-intro {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .buckets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+
+    .slot-bucket {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .slot-bucket.has-final {
+      border-color: var(--gold-border);
+    }
+
+    .bucket-head {
+      padding: 10px 13px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bucket-title {
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .bucket-body {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .cand-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 9px 10px;
+      background: var(--bg-panel);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: all 0.12s;
+    }
+
+    .cand-card.is-final {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+    }
+
+    .bucket-empty {
+      padding: 16px 10px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      max-width: 680px;
+      width: 100%;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 13px;
+    }
+
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .detail-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+
+    .detail-box label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 300;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      pointer-events: auto;
+      animation: fadeUp 0.18s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Mobile Responsive */
+    .mobile-pane-switch {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      body {
+        height: auto;
+        min-height: 100vh;
+        overflow: auto;
+      }
+      .mobile-pane-switch {
+        display: flex;
+        background: var(--bg-panel);
+        border-bottom: 1px solid var(--border);
+        padding: 6px 12px;
+        gap: 6px;
+        position: sticky;
+        top: 0;
+        z-index: 25;
+      }
+      .mobile-pane-switch button {
+        flex: 1;
+      }
+      .workspace {
+        display: block;
+        overflow: visible;
+      }
+      .sidebar {
+        border-right: none;
+        height: calc(100vh - 115px);
+      }
+      .sidebar.mobile-hidden,
+      .stage.mobile-hidden {
+        display: none;
+      }
+    }
+
+    /* Clean Print / Save as PDF Stylesheet */
+    @media print {
+      body {
+        height: auto;
+        overflow: visible;
+        background: #fff;
+        color: #000;
+      }
+      .topbar .toolbar-actions,
+      .mobile-pane-switch,
+      .sidebar,
+      .stage-nav,
+      .toast-container,
+      .no-print {
+        display: none !important;
+      }
+      .workspace {
+        display: block;
+      }
+      .stage, .stage-content {
+        overflow: visible;
+        padding: 0;
+      }
+      .tt-card, .section-box {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">SP</div>
+      <div class="brand-titles">
+        <h1>
+          Course &amp; Slot Planner
+          <span class="sem-pill" id="semTitlePill">__SEMESTER_TITLE__</span>
+        </h1>
+        <div class="brand-sub" id="datasetMetaSub">Loading course catalog...</div>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-chip final-stat" title="Confirmed unique courses in your Final Timetable">
+        <span>★ Final Courses:</span>
+        <span class="num" id="finalCourseCount">0</span>
+        <span id="finalSectionSub" style="font-size:11px;color:var(--text-muted);display:none;"></span>
+      </div>
+      <div class="stat-chip" title="Total candidate offerings loaded in your Planning Board">
+        <span>🗂️ In Plan:</span>
+        <span class="num" id="planCourseCount">0</span>
+      </div>
+      <div class="stat-chip clash-ok" id="clashStatusChip">
+        ✓ Clash-Free
+      </div>
+    </div>
+
+    <div class="toolbar-actions">
+      <button class="btn" id="themeToggleBtn" title="Switch Light / Dark theme">🌙 Dark</button>
+
+      <div class="dropdown" id="exportDropdown">
+        <button class="btn btn-primary" id="exportMenuBtn">⬇ Download / Save ▾</button>
+        <div class="dropdown-menu">
+          <button class="dropdown-item" id="dlPngBtn">
+            <span>🖼️ Timetable Image (.png)</span>
+            <small>High-Res</small>
+          </button>
+          <button class="dropdown-item" id="dlPdfBtn">
+            <span>🖨️ Print / Save as PDF</span>
+            <small>A4 / Landscape</small>
+          </button>
+          <button class="dropdown-item" id="dlIcsBtn">
+            <span>📅 Calendar File (.ics)</span>
+            <small>GCal / Outlook</small>
+          </button>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item" id="dlJsonBtn">
+            <span>💾 Backup Plan (.json)</span>
+            <small>Shareable</small>
+          </button>
+          <button class="dropdown-item" id="importJsonBtn">
+            <span>📂 Load Plan (.json)</span>
+            <small>Restore</small>
+          </button>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item" id="resetPlanBtn" style="color:var(--danger);">
+            <span>🗑️ Clear All Selections</span>
+          </button>
+        </div>
+      </div>
+      <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
+    </div>
+  </header>
+
+  <!-- Mobile Pane Switcher -->
+  <div class="mobile-pane-switch">
+    <button class="btn btn-primary" id="mobBrowseBtn">🔍 Browse Courses</button>
+    <button class="btn" id="mobScheduleBtn">📅 Timetable &amp; Plan</button>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Left Sidebar: Filters & Course List -->
+    <aside class="sidebar" id="sidebarPane">
+      <div class="search-box">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search code (CS 218, SOM), course name, prof, room... [ / ]"
+            autocomplete="off"
+          />
+          <button class="search-clear" id="searchClearBtn" title="Clear search">✕</button>
+        </div>
+        <div class="quick-toggles">
+          <div class="scope-tabs">
+            <button class="scope-tab active" data-scope="all">All</button>
+            <button class="scope-tab" data-scope="planned">In Plan</button>
+            <button class="scope-tab" data-scope="final">Final ★</button>
+          </div>
+          <label class="clash-filter-label" title="Hide courses whose timings clash with your ★ Final courses">
+            <input type="checkbox" id="hideClashesChk" />
+            Hide Final Clashes
+          </label>
+        </div>
+      </div>
+
+      <!-- Collapsible Multi-Facet Filters -->
+      <div class="filters-panel" id="filtersPanel">
+        <div class="filters-header" id="filtersToggleHeader">
+          <span id="filtersHeaderLabel">🎛️ Filters (Slot, Dept, Tags)</span>
+          <span id="filtersChevron">▾</span>
+        </div>
+        <div class="filters-body">
+          <div>
+            <div class="filter-group-title">
+              <span>Slot</span>
+              <button class="link-btn" id="toggleSubslotsBtn" style="font-size:10.5px;">Show L / X Sub-slots</button>
+            </div>
+            <div class="chip-row" id="slotChips"></div>
+            <div class="subslot-box" id="subslotBox">
+              <div class="filter-group-title" style="margin-bottom:3px;"><span>Lab (L) &amp; Extra (X) Sub-slots</span></div>
+              <div class="chip-row" id="subslotChips"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="filter-group-title"><span>Department</span></div>
+            <div class="chip-row" id="deptChips"></div>
+          </div>
+
+          <div>
+            <div class="filter-group-title"><span>Content Category Tag</span></div>
+            <div class="chip-row" id="catChips"></div>
+          </div>
+
+          <div>
+            <div class="filter-group-title"><span>Course Type &amp; Track / Half</span></div>
+            <div class="chip-row" id="typeTrackChips"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-bar">
+        <span id="resultsCountText">Showing 0 courses</span>
+        <button class="link-btn" id="clearFiltersBtn" style="display:none;">Reset filters</button>
+      </div>
+
+      <div class="course-list" id="courseList"></div>
+    </aside>
+
+    <!-- Right Main Stage -->
+    <section class="stage mobile-hidden" id="stagePane">
+      <div class="stage-nav">
+        <div class="view-tabs">
+          <button class="view-tab active" data-view="timetable">
+            📅 Final Timetable
+            <span class="pill-cnt" id="tabFinalCnt">0</span>
+          </button>
+          <button class="view-tab" data-view="planning">
+            🧪 Planning Phase (Multi-Course Slots)
+            <span class="pill-cnt" id="tabPlanCnt">0</span>
+          </button>
+        </div>
+
+        <!-- Contextual Sub-controls -->
+        <div class="sub-controls" id="timetableSubControls">
+          <span style="font-size:11.5px;color:var(--text-muted);font-weight:600;">Semester Window:</span>
+          <div class="seg-control" id="halfFilterSeg">
+            <button class="seg-btn active" data-half="all">Full Sem</button>
+            <button class="seg-btn" data-half="first">1st Half</button>
+            <button class="seg-btn" data-half="second">2nd Half</button>
+          </div>
+        </div>
+
+        <div class="sub-controls" id="planningSubControls" style="display:none;">
+          <div class="seg-control" id="planModeSeg">
+            <button class="seg-btn active" data-pmode="buckets">Slot Buckets</button>
+            <button class="seg-btn" data-pmode="grid">Stacked Weekly Grid</button>
+          </div>
+          <div class="seg-control" id="bucketScopeSeg">
+            <button class="seg-btn active" data-bscope="active">My Active Slots</button>
+            <button class="seg-btn" data-bscope="all">All Slots (1–X)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-content" id="stageContent"></div>
+    </section>
+  </main>
+
+  <!-- Course Detail Modal -->
+  <div class="modal-backdrop" id="detailModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <div class="cc-code-wrap" id="modalBadges" style="margin-bottom:4px;"></div>
+          <h2 id="modalTitle" style="font-size:17px;font-weight:800;"></h2>
+        </div>
+        <button class="btn btn-sm" id="modalCloseBtn">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Embedded Dataset Injected by build.py -->
+  <script>
+    const PLANNER_DATA = /*__PLANNER_DATA__*/null;
+  </script>
+
+  <!-- Planner Application Logic -->
+  <script>
+    (function () {
+      "use strict";
+
+      if (!PLANNER_DATA || !Array.isArray(PLANNER_DATA.offerings)) {
+        document.body.innerHTML = "<div style='padding:40px;text-align:center;'><h2>Dataset missing</h2><p>Run <code>python build.py</code> to generate index.html.</p></div>";
+        return;
+      }
+
+      const STORAGE_KEY = "iitb_course_slot_planner_state_v1";
+      const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+      const GRID_START_MIN = 8 * 60;       // 08:00
+      const GRID_END_MIN = 18 * 60 + 30;   // 18:30
+      const GRID_SPAN_MIN = GRID_END_MIN - GRID_START_MIN;
+
+      const SLOT_TIME_HINTS = {
+        "1": "Mon/Tue/Thu 09:30–10:25",
+        "2": "Mon/Tue/Thu 10:35–11:30",
+        "3": "Mon/Tue/Thu 11:35–12:30",
+        "4": "Tue/Thu 08:00–09:25",
+        "5": "Wed/Fri 08:00–09:25",
+        "6": "Wed/Fri 09:30–10:55",
+        "7": "Wed/Fri 11:05–12:30",
+        "8": "Mon/Thu 14:00–15:25",
+        "9": "Mon/Thu 15:30–16:55",
+        "10": "Tue/Fri 14:00–15:25",
+        "11": "Tue/Fri 15:30–16:55",
+        "12": "Mon/Tue/Thu 17:05–18:00",
+        "L": "3-Hour Lab / Practical Windows",
+        "X": "Wed Afternoon / Extra Tutorial Slots",
+        "Unscheduled": "Projects, Seminars & TBA Timings"
+      };
+
+      // Distinct harmonious color palette (light & dark compatible)
+      const PALETTE = [
+        { bg: "#dbeafe", border: "#2563eb", text: "#1e3a8a", darkBg: "#1e3a8a", darkBorder: "#60a5fa", darkText: "#eff6ff" },
+        { bg: "#fce7f3", border: "#db2777", text: "#831843", darkBg: "#831843", darkBorder: "#f472b6", darkText: "#fdf2f8" },
+        { bg: "#d1fae5", border: "#059669", text: "#064e3b", darkBg: "#064e3b", darkBorder: "#34d399", darkText: "#ecfdf5" },
+        { bg: "#ede9fe", border: "#7c3aed", text: "#4c1d95", darkBg: "#4c1d95", darkBorder: "#a78bfa", darkText: "#f5f3ff" },
+        { bg: "#ffedd5", border: "#ea580c", text: "#7c2d12", darkBg: "#7c2d12", darkBorder: "#fb923c", darkText: "#fff7ed" },
+        { bg: "#cffafe", border: "#0891b2", text: "#164e63", darkBg: "#164e63", darkBorder: "#22d3ee", darkText: "#ecfeff" },
+        { bg: "#fef3c7", border: "#d97706", text: "#78350f", darkBg: "#78350f", darkBorder: "#fbbf24", darkText: "#fffbeb" },
+        { bg: "#e0e7ff", border: "#4f46e5", text: "#312e81", darkBg: "#312e81", darkBorder: "#818cf8", darkText: "#eef2ff" },
+        { bg: "#ccfbf1", border: "#0d9488", text: "#134e4a", darkBg: "#134e4a", darkBorder: "#2dd4bf", darkText: "#f0fdfa" },
+        { bg: "#fae8ff", border: "#c026d3", text: "#701a75", darkBg: "#701a75", darkBorder: "#e879f9", darkText: "#fdf4ff" },
+        { bg: "#ecfccb", border: "#65a30d", text: "#365314", darkBg: "#365314", darkBorder: "#a3e635", darkText: "#f7fee7" },
+        { bg: "#ffe4e6", border: "#e11d48", text: "#881337", darkBg: "#881337", darkBorder: "#fb7185", darkText: "#fff1f2" }
+      ];
+
+      // Index offerings
+      const offerings = PLANNER_DATA.offerings;
+      const offeringById = new Map();
+      offerings.forEach((o) => {
+        offeringById.set(o.id, o);
+        // Precompute fast normalized search string
+        const compactCode = o.code.replace(/\s+/g, "").toLowerCase();
+        const instNames = o.instructors.map((i) => i.name).join(" ");
+        const rooms = o.venues.join(" ");
+        o._search = `${o.code} ${compactCode} ${o.name} ${o.dept} ${o.prefix} ${o.division} ${o.category} ${o.courseType} ${instNames} ${rooms} ${o.mainSlots.join(" ")} ${o.subSlots.join(" ")}`.toLowerCase();
+      });
+
+      function colorForCode(code) {
+        let h = 0;
+        for (let i = 0; i < code.length; i++) {
+          h = (h * 31 + code.charCodeAt(i)) >>> 0;
+        }
+        return PALETTE[h % PALETTE.length];
+      }
+
+      function getPaletteStyle(code) {
+        const c = colorForCode(code);
+        const isDark = state.theme === "dark";
+        return {
+          bg: isDark ? c.darkBg : c.bg,
+          border: isDark ? c.darkBorder : c.border,
+          text: isDark ? c.darkText : c.text
+        };
+      }
+
+      // Application State
+      const state = {
+        plannedIds: new Set(),   // All courses in planning pool (includes finalIds)
+        finalIds: new Set(),     // Confirmed courses for Final Timetable
+        theme: "light",
+        activeView: "timetable", // 'timetable' | 'planning'
+        halfView: "all",         // 'all' | 'first' | 'second'
+        planMode: "buckets",     // 'buckets' | 'grid'
+        bucketScope: "active",   // 'active' | 'all'
+        subslotsOpen: false,
+        filters: {
+          query: "",
+          scope: "all",          // 'all' | 'planned' | 'final'
+          hideClashes: false,
+          depts: new Set(),
+          slots: new Set(),
+          subslots: new Set(),
+          categories: new Set(),
+          courseTypes: new Set(),
+          divTypes: new Set(),
+          durations: new Set()
+        }
+      };
+
+      // Persistence
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (saved.theme === "dark" || saved.theme === "light") {
+            state.theme = saved.theme;
+          }
+          if (Array.isArray(saved.plannedIds)) {
+            saved.plannedIds.forEach((id) => {
+              if (offeringById.has(id)) state.plannedIds.add(id);
+            });
+          }
+          if (Array.isArray(saved.finalIds)) {
+            saved.finalIds.forEach((id) => {
+              if (offeringById.has(id)) {
+                state.finalIds.add(id);
+                state.plannedIds.add(id);
+              }
+            });
+          }
+          if (saved.activeView === "timetable" || saved.activeView === "planning") {
+            state.activeView = saved.activeView;
+          }
+          if (saved.planMode === "buckets" || saved.planMode === "grid") {
+            state.planMode = saved.planMode;
+          }
+        } catch (e) {
+          console.warn("Could not restore saved state:", e);
+        }
+      }
+
+      function saveState() {
+        try {
+          const payload = {
+            version: 1,
+            updatedAt: new Date().toISOString(),
+            theme: state.theme,
+            activeView: state.activeView,
+            planMode: state.planMode,
+            plannedIds: Array.from(state.plannedIds),
+            finalIds: Array.from(state.finalIds)
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (e) {
+          console.warn("Could not save state to localStorage:", e);
+        }
+      }
+
+      // Semester-Half & Time-Interval Overlap Math
+      function durationsOverlap(d1, d2) {
+        if (!d1 || !d2 || d1 === "FullSemester" || d2 === "FullSemester") return true;
+        return d1 === d2;
+      }
+
+      function sessionsClash(s1, s2) {
+        if (s1.day !== s2.day) return false;
+        if (!(s1.startMin < s2.endMin && s2.startMin < s1.endMin)) return false;
+        return durationsOverlap(s1.duration, s2.duration);
+      }
+
+      function sessionsShareTimeWindowDifferentHalf(s1, s2) {
+        if (s1.day !== s2.day) return false;
+        if (!(s1.startMin < s2.endMin && s2.startMin < s1.endMin)) return false;
+        return !durationsOverlap(s1.duration, s2.duration);
+      }
+
+      function offeringsClash(o1, o2) {
+        if (o1.id === o2.id) return false;
+        for (const s1 of o1.sessions) {
+          for (const s2 of o2.sessions) {
+            if (sessionsClash(s1, s2)) return true;
+          }
+        }
+        return false;
+      }
+
+      function offeringsCompatibleHalfPair(o1, o2) {
+        if (o1.id === o2.id) return false;
+        let sharedDiffHalf = false;
+        for (const s1 of o1.sessions) {
+          for (const s2 of o2.sessions) {
+            if (sessionsClash(s1, s2)) return false;
+            if (sessionsShareTimeWindowDifferentHalf(s1, s2)) sharedDiffHalf = true;
+          }
+        }
+        return sharedDiffHalf;
+      }
+
+      function getClashesWithFinal(candidate) {
+        const clashing = [];
+        state.finalIds.forEach((fid) => {
+          if (fid === candidate.id) return;
+          const fo = offeringById.get(fid);
+          if (fo && offeringsClash(candidate, fo)) {
+            clashing.push(fo);
+          }
+        });
+        return clashing;
+      }
+
+      function getHalfPairWithFinal(candidate) {
+        const pairs = [];
+        state.finalIds.forEach((fid) => {
+          if (fid === candidate.id) return;
+          const fo = offeringById.get(fid);
+          if (fo && offeringsCompatibleHalfPair(candidate, fo)) {
+            pairs.push(fo);
+          }
+        });
+        return pairs;
+      }
+
+      function getAllFinalClashPairs() {
+        const finals = Array.from(state.finalIds).map((id) => offeringById.get(id)).filter(Boolean);
+        const pairs = [];
+        for (let i = 0; i < finals.length; i++) {
+          for (let j = i + 1; j < finals.length; j++) {
+            if (offeringsClash(finals[i], finals[j])) {
+              pairs.push([finals[i], finals[j]]);
+            }
+          }
+        }
+        return pairs;
+      }
+
+      // Toast helper
+      function showToast(msg) {
+        const container = document.getElementById("toastContainer");
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transition = "opacity 0.25s";
+          setTimeout(() => el.remove(), 260);
+        }, 2400);
+      }
+
+      // Escape HTML safely
+      function esc(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatDivLabel(o) {
+        if (!o.division) return "";
+        if (o.division === "M") return "Minor (M)";
+        if (o.division.startsWith("P")) return `Batch ${o.division}`;
+        if (o.division.startsWith("S")) return `Sec ${o.division}`;
+        return `Div ${o.division}`;
+      }
+
+      function formatDurationShort(dur) {
+        if (dur === "FirstHalf") return "1st Half";
+        if (dur === "SecondHalf") return "2nd Half";
+        return "Full Sem";
+      }
+
+      function formatCategoryShort(cat) {
+        if (cat === "Interdisciplinary STEM") return "STEM";
+        if (cat === "Interdisciplinary HASMED") return "HASMED";
+        if (cat === "Advanced Course") return "Advanced";
+        return "Uncategorized";
+      }
+
+      function summarizeSessions(o) {
+        if (!o.sessions.length) return "No fixed timetable slot (Project / Seminar / TBA)";
+        // Group by (start-end, kind)
+        const groups = new Map();
+        for (const s of o.sessions) {
+          const k = `${s.start}–${s.end}|${s.kind}`;
+          if (!groups.has(k)) groups.set(k, { days: [], start: s.start, end: s.end, kind: s.kind });
+          groups.get(k).days.push(s.day);
+        }
+        const parts = [];
+        groups.forEach((g) => {
+          const suffix = g.kind === "tutorial" ? " (Tut)" : (g.kind === "lab" ? " (Lab)" : "");
+          parts.push(`${g.days.join("/")} ${g.start}–${g.end}${suffix}`);
+        });
+        return parts.join(" · ");
+      }
+
+      // Selection Mutations
+      function togglePlan(id) {
+        const o = offeringById.get(id);
+        if (!o) return;
+        if (state.plannedIds.has(id)) {
+          state.plannedIds.delete(id);
+          state.finalIds.delete(id);
+          showToast(`Removed ${o.code}${o.division ? " [" + o.division + "]" : ""} from Plan`);
+        } else {
+          state.plannedIds.add(id);
+          showToast(`Added ${o.code}${o.division ? " [" + o.division + "]" : ""} to Planning Board`);
+        }
+        saveState();
+        renderAll();
+      }
+
+      function toggleFinal(id) {
+        const o = offeringById.get(id);
+        if (!o) return;
+        if (state.finalIds.has(id)) {
+          state.finalIds.delete(id);
+          showToast(`Moved ${o.code} back to Planning Candidates`);
+        } else {
+          const clashes = getClashesWithFinal(o);
+          state.plannedIds.add(id);
+          state.finalIds.add(id);
+          if (clashes.length > 0) {
+            const names = clashes.map((c) => c.code).join(", ");
+            showToast(`★ Marked ${o.code} Final (⚠ clashes with ${names})`);
+          } else {
+            showToast(`★ Confirmed ${o.code}${o.division ? " [" + o.division + "]" : ""} in Final Timetable`);
+          }
+        }
+        saveState();
+        renderAll();
+      }
+
+      function swapFinalInBucket(id, slotKey) {
+        const o = offeringById.get(id);
+        if (!o) return;
+        // Demote any currently final offering that clashes with `o` (keeping compatible 1st/2nd half!)
+        const clashes = getClashesWithFinal(o);
+        clashes.forEach((c) => state.finalIds.delete(c.id));
+        state.plannedIds.add(id);
+        state.finalIds.add(id);
+        if (clashes.length) {
+          showToast(`★ Swapped in ${o.code} (parked ${clashes.map((c) => c.code).join(", ")} as backup)`);
+        } else {
+          showToast(`★ Confirmed ${o.code} for Slot ${slotKey}`);
+        }
+        saveState();
+        renderAll();
+      }
+
+      // Filtering Logic
+      function matchesFilters(o) {
+        const f = state.filters;
+        if (f.scope === "planned" && !state.plannedIds.has(o.id)) return false;
+        if (f.scope === "final" && !state.finalIds.has(o.id)) return false;
+
+        if (f.query) {
+          const tokens = f.query.toLowerCase().split(/\s+/).filter(Boolean);
+          for (const t of tokens) {
+            if (!o._search.includes(t)) return false;
+          }
+        }
+
+        if (f.depts.size > 0) {
+          let hit = false;
+          for (const d of o.depts) {
+            if (f.depts.has(d)) { hit = true; break; }
+          }
+          if (!hit) return false;
+        }
+
+        if (f.slots.size > 0) {
+          let hit = false;
+          for (const s of o.mainSlots) {
+            if (f.slots.has(s)) { hit = true; break; }
+          }
+          if (!hit) return false;
+        }
+
+        if (f.subslots.size > 0) {
+          let hit = false;
+          for (const ss of o.subSlots) {
+            if (f.subslots.has(ss)) { hit = true; break; }
+          }
+          if (!hit) return false;
+        }
+
+        if (f.categories.size > 0 && !f.categories.has(o.category)) return false;
+
+        if (f.courseTypes.size > 0) {
+          const normType = o.courseType.includes("Project") ? "Project" : o.courseType;
+          if (!f.courseTypes.has(normType)) return false;
+        }
+
+        if (f.divTypes.size > 0 && !f.divTypes.has(o.divisionType)) return false;
+        if (f.durations.size > 0 && !f.durations.has(o.duration)) return false;
+
+        if (f.hideClashes && !state.finalIds.has(o.id)) {
+          if (getClashesWithFinal(o).length > 0) return false;
+        }
+
+        return true;
+      }
+
+      function countActiveFilters() {
+        const f = state.filters;
+        return (
+          (f.query ? 1 : 0) +
+          (f.scope !== "all" ? 1 : 0) +
+          (f.hideClashes ? 1 : 0) +
+          f.depts.size +
+          f.slots.size +
+          f.subslots.size +
+          f.categories.size +
+          f.courseTypes.size +
+          f.divTypes.size +
+          f.durations.size
+        );
+      }
+
+      function resetAllFilters() {
+        const f = state.filters;
+        f.query = "";
+        f.scope = "all";
+        f.hideClashes = false;
+        f.depts.clear();
+        f.slots.clear();
+        f.subslots.clear();
+        f.categories.clear();
+        f.courseTypes.clear();
+        f.divTypes.clear();
+        f.durations.clear();
+        document.getElementById("searchInput").value = "";
+        document.getElementById("searchClearBtn").style.display = "none";
+        document.getElementById("hideClashesChk").checked = false;
+        renderAll();
+      }
+
+      // Build Filter Chips
+      function renderFilterChips() {
+        const f = state.filters;
+
+        // Scope tabs
+        document.querySelectorAll(".scope-tab").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.scope === f.scope);
+        });
+
+        // Slots
+        const slotEl = document.getElementById("slotChips");
+        slotEl.innerHTML = PLANNER_DATA.slots.main.map((s) => {
+          const active = f.slots.has(s) ? "active" : "";
+          const label = s === "Unscheduled" ? "TBA / Unsched" : s;
+          return `<button class="f-chip ${active}" data-fgroup="slots" data-fval="${esc(s)}" title="${esc(SLOT_TIME_HINTS[s] || s)}">${esc(label)}</button>`;
+        }).join("");
+
+        // Subslots
+        const allSubs = [...PLANNER_DATA.slots.subL, ...PLANNER_DATA.slots.subX];
+        const subBox = document.getElementById("subslotBox");
+        const shouldShowSub = state.subslotsOpen || f.slots.has("L") || f.slots.has("X") || f.subslots.size > 0;
+        subBox.classList.toggle("visible", shouldShowSub);
+        document.getElementById("toggleSubslotsBtn").textContent = shouldShowSub ? "Hide L / X Sub-slots" : "Show L / X Sub-slots";
+        document.getElementById("subslotChips").innerHTML = allSubs.map((ss) => {
+          const active = f.subslots.has(ss) ? "active" : "";
+          return `<button class="f-chip ${active}" data-fgroup="subslots" data-fval="${esc(ss)}">${esc(ss)}</button>`;
+        }).join("");
+
+        // Departments
+        document.getElementById("deptChips").innerHTML = PLANNER_DATA.departments.map((d) => {
+          const active = f.depts.has(d.id) ? "active" : "";
+          return `<button class="f-chip ${active}" data-fgroup="depts" data-fval="${esc(d.id)}" title="${esc(d.fullName)} (${esc(d.prefixes.join(", "))})">${esc(d.label)} <span class="cnt">${d.count}</span></button>`;
+        }).join("");
+
+        // Content Categories
+        const cats = [
+          { val: "Interdisciplinary STEM", label: "STEM" },
+          { val: "Interdisciplinary HASMED", label: "HASMED" },
+          { val: "Advanced Course", label: "Advanced" },
+          { val: "Uncategorized", label: "Uncategorized" }
+        ];
+        document.getElementById("catChips").innerHTML = cats.map((c) => {
+          const active = f.categories.has(c.val) ? "active" : "";
+          return `<button class="f-chip ${active}" data-fgroup="categories" data-fval="${esc(c.val)}">${esc(c.label)}</button>`;
+        }).join("");
+
+        // Course Types + Division Track + Duration
+        const types = ["Theory", "Lab", "Project", "Seminar", "Non-credit"];
+        const tracks = [
+          { val: "Regular", label: "Regular" },
+          { val: "Minor", label: "Minor (M)" },
+          { val: "Section", label: "Div / Sec (D/S/P)" }
+        ];
+        const durs = [
+          { val: "FullSemester", label: "Full Sem" },
+          { val: "FirstHalf", label: "1st Half" },
+          { val: "SecondHalf", label: "2nd Half" }
+        ];
+
+        document.getElementById("typeTrackChips").innerHTML = [
+          ...types.map((t) => `<button class="f-chip ${f.courseTypes.has(t) ? "active" : ""}" data-fgroup="courseTypes" data-fval="${esc(t)}">${esc(t)}</button>`),
+          ...tracks.map((tr) => `<button class="f-chip ${f.divTypes.has(tr.val) ? "active" : ""}" data-fgroup="divTypes" data-fval="${esc(tr.val)}">${esc(tr.label)}</button>`),
+          ...durs.map((du) => `<button class="f-chip ${f.durations.has(du.val) ? "active" : ""}" data-fgroup="durations" data-fval="${esc(du.val)}">${esc(du.label)}</button>`)
+        ].join("");
+
+        const activeCnt = countActiveFilters();
+        document.getElementById("filtersHeaderLabel").textContent =
+          activeCnt > 0 ? `🎛️ Filters (${activeCnt} active)` : "🎛️ Filters (Slot, Dept, Tags)";
+        document.getElementById("clearFiltersBtn").style.display = activeCnt > 0 ? "inline" : "none";
+      }
+
+      // Render Left Course List
+      function renderCourseList() {
+        const filtered = offerings.filter(matchesFilters);
+        document.getElementById("resultsCountText").textContent =
+          `Showing ${filtered.length} of ${offerings.length} offerings`;
+
+        const listEl = document.getElementById("courseList");
+        if (filtered.length === 0) {
+          listEl.innerHTML = `
+            <div class="empty-banner" style="margin-top:12px;">
+              <h3>No matching courses</h3>
+              <p>Try broadening your filters or clearing the search box.</p>
+              <button class="btn btn-sm" style="margin-top:10px;" id="emptyResetBtn">Reset all filters</button>
+            </div>`;
+          const btn = document.getElementById("emptyResetBtn");
+          if (btn) btn.onclick = resetAllFilters;
+          return;
+        }
+
+        const htmlParts = new Array(filtered.length);
+        for (let i = 0; i < filtered.length; i++) {
+          const o = filtered[i];
+          const pal = getPaletteStyle(o.code);
+          const inPlan = state.plannedIds.has(o.id);
+          const isFinal = state.finalIds.has(o.id);
+          const clashes = isFinal ? [] : getClashesWithFinal(o);
+          const halfPairs = isFinal ? [] : getHalfPairWithFinal(o);
+
+          const divLabel = formatDivLabel(o);
+          const divBadge = divLabel
+            ? `<span class="badge ${o.division === "M" ? "badge-div-minor" : "badge-div-sec"}">${esc(divLabel)}</span>`
+            : "";
+
+          const slotBadges = o.mainSlots.map((s) =>
+            `<span class="badge badge-slot">${s === "Unscheduled" ? "Unscheduled" : "Slot " + esc(s)}</span>`
+          ).join("");
+
+          const halfBadge = o.duration !== "FullSemester"
+            ? `<span class="badge badge-half">${esc(formatDurationShort(o.duration))}</span>`
+            : "";
+
+          let catClass = "badge-type";
+          if (o.category === "Interdisciplinary STEM") catClass = "badge-cat-stem";
+          else if (o.category === "Interdisciplinary HASMED") catClass = "badge-cat-hasmed";
+          else if (o.category === "Advanced Course") catClass = "badge-cat-adv";
+
+          const instStr = o.instructors.length
+            ? o.instructors.map((ins) => ins.name).join(", ")
+            : "Instructor TBA";
+          const venueStr = o.venues.length ? o.venues.slice(0, 2).join(", ") + (o.venues.length > 2 ? ` (+${o.venues.length - 2})` : "") : "";
+
+          let clashBanner = "";
+          if (clashes.length > 0) {
+            clashBanner = `<div class="cc-clash-note">⚡ Clashes with Final: ${esc(clashes.map((c) => c.code).join(", "))}</div>`;
+          } else if (halfPairs.length > 0) {
+            clashBanner = `<div class="cc-compat-note">✓ Pairs cleanly in same slot with ${esc(halfPairs.map((c) => c.code + " (" + formatDurationShort(c.duration) + ")").join(", "))}</div>`;
+          }
+
+          htmlParts[i] = `
+            <div class="course-card ${inPlan ? "in-plan" : ""} ${isFinal ? "is-final" : ""}" style="border-left-color:${pal.border};">
+              <div class="cc-top">
+                <div class="cc-code-wrap">
+                  <span class="cc-code">${esc(o.code)}</span>
+                  ${divBadge}
+                  ${slotBadges}
+                  ${halfBadge}
+                </div>
+                <button class="btn btn-sm" data-action="details" data-id="${esc(o.id)}" title="Course details &amp; restrictions">ℹ</button>
+              </div>
+              <div class="cc-name">${esc(o.name)}</div>
+              <div class="cc-tags">
+                <span class="badge ${catClass}">${esc(formatCategoryShort(o.category))}</span>
+                <span class="badge badge-type">${esc(o.courseType)}</span>
+                <span class="badge badge-type">${esc(o.dept)}</span>
+                ${o.regLimit ? `<span class="badge badge-type">Cap: ${esc(o.regLimit)}</span>` : ""}
+                ${o.hasRestrictions ? `<span class="badge badge-rest" title="Click ℹ to view restrictions">⚠ Restricted</span>` : ""}
+              </div>
+              <div class="cc-meta">
+                <div>🕒 ${esc(summarizeSessions(o))}</div>
+                <div>👤 ${esc(instStr)}${venueStr ? ` &nbsp;·&nbsp; 📍 ${esc(venueStr)}` : ""}</div>
+              </div>
+              ${clashBanner}
+              <div class="cc-actions">
+                <div class="cc-btn-group">
+                  <button class="btn btn-sm btn-plan ${inPlan ? "active" : ""}" data-action="plan" data-id="${esc(o.id)}" title="Add multiple candidates per slot in Planning Phase">
+                    ${inPlan ? "✓ In Plan" : "+ Add to Plan"}
+                  </button>
+                  <button class="btn btn-sm btn-final ${isFinal ? "active" : ""}" data-action="final" data-id="${esc(o.id)}" title="Confirm for Final Timetable">
+                    ${isFinal ? "★ Finalized" : "☆ Mark Final"}
+                  </button>
+                </div>
+              </div>
+            </div>`;
+        }
+        listEl.innerHTML = htmlParts.join("");
+      }
+
+      // Header Summary Stats
+      function renderTopStats() {
+        const finalOffs = Array.from(state.finalIds).map((id) => offeringById.get(id)).filter(Boolean);
+        const uniqueFinalCodes = new Set(finalOffs.map((o) => o.code));
+
+        document.getElementById("finalCourseCount").textContent = uniqueFinalCodes.size;
+        const secSub = document.getElementById("finalSectionSub");
+        if (finalOffs.length > uniqueFinalCodes.size) {
+          secSub.style.display = "inline";
+          secSub.textContent = `(${finalOffs.length} sections)`;
+        } else {
+          secSub.style.display = "none";
+        }
+
+        document.getElementById("planCourseCount").textContent = state.plannedIds.size;
+        document.getElementById("tabFinalCnt").textContent = uniqueFinalCodes.size;
+        document.getElementById("tabPlanCnt").textContent = state.plannedIds.size;
+
+        const clashPairs = getAllFinalClashPairs();
+        const clashChip = document.getElementById("clashStatusChip");
+        if (clashPairs.length === 0) {
+          clashChip.className = "stat-chip clash-ok";
+          clashChip.textContent = "✓ Clash-Free";
+          clashChip.onclick = null;
+        } else {
+          clashChip.className = "stat-chip clash-warn";
+          clashChip.textContent = `⚠ ${clashPairs.length} Clash${clashPairs.length > 1 ? "es" : ""}`;
+          clashChip.onclick = () => {
+            const detail = clashPairs.map(([a, b]) => `${a.code} ↔ ${b.code}`).join(" | ");
+            showToast(`Final Timetable clashes: ${detail}`);
+          };
+        }
+      }
+
+      // Compute Layout of Events on a Single Day Track (08:00 - 18:30)
+      function layoutDayEvents(dayEvents) {
+        if (!dayEvents.length) return [];
+        const sorted = [...dayEvents].sort((a, b) => a.startMin - b.startMin || b.endMin - a.endMin);
+
+        // Connected overlap clusters on the timeline
+        const clusters = [];
+        let curCluster = [];
+        let clusterEnd = -1;
+
+        for (const ev of sorted) {
+          if (curCluster.length === 0 || ev.startMin < clusterEnd) {
+            curCluster.push(ev);
+            clusterEnd = Math.max(clusterEnd, ev.endMin);
+          } else {
+            clusters.push(curCluster);
+            curCluster = [ev];
+            clusterEnd = ev.endMin;
+          }
+        }
+        if (curCluster.length) clusters.push(curCluster);
+
+        const positioned = [];
+        for (const cluster of clusters) {
+          // Assign vertical lane indices greedily
+          const lanes = [];
+          for (const ev of cluster) {
+            // If exact FirstHalf + SecondHalf pair in a 2-item final cluster, order 1st Half on top lane (0) and 2nd Half on bottom lane (1)
+            let placed = false;
+            for (let li = 0; li < lanes.length; li++) {
+              if (lanes[li] <= ev.startMin) {
+                lanes[li] = ev.endMin;
+                ev._lane = li;
+                placed = true;
+                break;
+              }
+            }
+            if (!placed) {
+              ev._lane = lanes.length;
+              lanes.push(ev.endMin);
+            }
+          }
+
+          // Determine true clashes within cluster (only among Final events or when checking clash status)
+          for (const ev of cluster) {
+            ev._totalLanes = lanes.length;
+            ev._clashesInView = false;
+            for (const other of cluster) {
+              if (other === ev || other.offering.id === ev.offering.id) continue;
+              if (ev.isFinal && other.isFinal && sessionsClash(ev.session, other.session)) {
+                ev._clashesInView = true;
+              }
+            }
+            positioned.push(ev);
+          }
+        }
+        return positioned;
+      }
+
+      // Render Weekly Grid HTML (used by both Final Timetable and Stacked Weekly Planning Grid)
+      function buildWeeklyGridHTML(activeOfferings, includeCandidates) {
+        const hours = [];
+        for (let m = GRID_START_MIN; m <= GRID_END_MIN; m += 60) {
+          const hh = String(Math.floor(m / 60)).padStart(2, "0") + ":00";
+          const pct = ((m - GRID_START_MIN) / GRID_SPAN_MIN) * 100;
+          hours.push({ hh, pct });
+        }
+
+        const timeHeaderMarks = hours.map((h) =>
+          `<span class="tt-time-mark" style="left:${h.pct.toFixed(3)}%;">${h.hh}</span>`
+        ).join("");
+
+        const vLines = hours.map((h) =>
+          `<div class="tt-vline" style="left:${h.pct.toFixed(3)}%;"></div>`
+        ).join("");
+
+        const lunchLeft = ((12 * 60 + 30 - GRID_START_MIN) / GRID_SPAN_MIN) * 100;
+        const lunchWidth = ((90) / GRID_SPAN_MIN) * 100;
+
+        const dayRowsHtml = DAYS.map((day) => {
+          const dayEvents = [];
+          for (const o of activeOfferings) {
+            const isFinal = state.finalIds.has(o.id);
+            if (!includeCandidates && !isFinal) continue;
+
+            for (const s of o.sessions) {
+              if (s.day !== day) continue;
+              if (!includeCandidates) {
+                if (state.halfView === "first" && s.duration === "SecondHalf") continue;
+                if (state.halfView === "second" && s.duration === "FirstHalf") continue;
+              }
+              dayEvents.push({
+                offering: o,
+                session: s,
+                startMin: s.startMin,
+                endMin: s.endMin,
+                isFinal
+              });
+            }
+          }
+
+          // Sort so FirstHalf appears above SecondHalf when sharing a slot
+          dayEvents.sort((a, b) => {
+            if (a.startMin !== b.startMin) return a.startMin - b.startMin;
+            if (a.isFinal !== b.isFinal) return a.isFinal ? -1 : 1;
+            const rank = { FirstHalf: 0, FullSemester: 1, SecondHalf: 2 };
+            return (rank[a.session.duration] ?? 1) - (rank[b.session.duration] ?? 1);
+          });
+
+          const laidOut = layoutDayEvents(dayEvents);
+          const maxLanes = laidOut.reduce((mx, e) => Math.max(mx, e._totalLanes), 1);
+          const rowHeight = Math.max(92, maxLanes * 66 + 10);
+
+          const blocksHtml = laidOut.map((ev) => {
+            const o = ev.offering;
+            const s = ev.session;
+            const pal = getPaletteStyle(o.code);
+            const leftPct = Math.max(0, ((s.startMin - GRID_START_MIN) / GRID_SPAN_MIN) * 100);
+            const widthPct = Math.min(100 - leftPct, ((s.endMin - s.startMin) / GRID_SPAN_MIN) * 100);
+            const laneH = (rowHeight - 8) / ev._totalLanes;
+            const topPx = 4 + ev._lane * laneH;
+            const heightPx = Math.max(38, laneH - 4);
+
+            const roomTxt = s.rooms.length
+              ? (s.rooms.length > 1 ? `${s.rooms[0]} (+${s.rooms.length - 1})` : s.rooms[0])
+              : (o.venues[0] || "");
+            const divTxt = o.division ? `[${o.division}]` : "";
+            const kindTag = s.kind === "tutorial" ? "Tut" : (s.kind === "lab" ? "Lab" : "");
+            const halfTag = s.duration === "FirstHalf" ? "1ST HALF" : (s.duration === "SecondHalf" ? "2ND HALF" : "");
+
+            const tagsRight = [
+              ev._clashesInView ? `<span class="tt-mini-tag tt-clash-tag">CLASH</span>` : "",
+              halfTag ? `<span class="tt-mini-tag">${halfTag}</span>` : "",
+              !ev.isFinal ? `<span class="tt-mini-tag">CANDIDATE</span>` : ""
+            ].filter(Boolean).join(" ");
+
+            return `
+              <div
+                class="tt-block ${ev.isFinal ? "" : "is-candidate"} ${ev._clashesInView ? "is-clash" : ""}"
+                data-action="block-click"
+                data-id="${esc(o.id)}"
+                style="left:${leftPct.toFixed(3)}%;width:calc(${widthPct.toFixed(3)}% - 2px);top:${topPx.toFixed(1)}px;height:${heightPx.toFixed(1)}px;background:${pal.bg};border-color:${pal.border};color:${pal.text};"
+                title="${esc(o.code)} ${esc(divTxt)} — ${esc(o.name)}&#10;${esc(s.day)} ${esc(s.subSlot)} (${esc(s.start)}–${esc(s.end)}) ${esc(formatDurationShort(s.duration))}&#10;${s.rooms.length ? "Rooms: " + esc(s.rooms.join(", ")) : ""}&#10;Click for options"
+              >
+                <div class="tt-b-head">
+                  <span>${esc(o.code)} ${esc(divTxt)}</span>
+                  <span>${tagsRight}</span>
+                </div>
+                <div class="tt-b-name">${esc(o.name)}</div>
+                <div class="tt-b-foot">
+                  ${esc(s.subSlot || s.mainSlot)}${kindTag ? "·" + kindTag : ""} · ${esc(s.start)}–${esc(s.end)}${roomTxt ? " · " + esc(roomTxt) : ""}
+                </div>
+              </div>`;
+          }).join("");
+
+          return `
+            <div class="tt-day-row">
+              <div class="tt-day-label">${day}</div>
+              <div class="tt-day-track" style="height:${rowHeight}px;">
+                ${vLines}
+                <div class="tt-lunch-band" style="left:${lunchLeft.toFixed(3)}%;width:${lunchWidth.toFixed(3)}%;">
+                  <span>LUNCH</span>
+                </div>
+                ${blocksHtml}
+              </div>
+            </div>`;
+        }).join("");
+
+        return `
+          <div class="tt-card">
+            <div class="tt-scroll">
+              <div class="tt-grid-wrap">
+                <div class="tt-time-labels">${timeHeaderMarks}</div>
+                ${dayRowsHtml}
+              </div>
+            </div>
+          </div>`;
+      }
+
+      // Render Right Stage: View 1 (Final Timetable) or View 2 (Planning Board)
+      function renderStage() {
+        document.querySelectorAll(".view-tab").forEach((t) => {
+          t.classList.toggle("active", t.dataset.view === state.activeView);
+        });
+        document.getElementById("timetableSubControls").style.display =
+          state.activeView === "timetable" ? "flex" : "none";
+        document.getElementById("planningSubControls").style.display =
+          state.activeView === "planning" ? "flex" : "none";
+
+        const stageEl = document.getElementById("stageContent");
+
+        if (state.activeView === "timetable") {
+          renderFinalTimetableStage(stageEl);
+        } else {
+          renderPlanningStage(stageEl);
+        }
+      }
+
+      function renderFinalTimetableStage(stageEl) {
+        const finalOffs = Array.from(state.finalIds).map((id) => offeringById.get(id)).filter(Boolean);
+        const unscheduledFinals = finalOffs.filter((o) => o.sessions.length === 0);
+
+        let emptyNote = "";
+        if (finalOffs.length === 0) {
+          emptyNote = `
+            <div class="empty-banner">
+              <h3>Your Final Timetable is empty</h3>
+              <p>
+                Browse courses on the left: click <b>+ Add to Plan</b> to shortlist multiple options per slot in the
+                <b>Planning Phase</b> tab, or click <b>☆ Mark Final</b> to place confirmed courses directly onto this timetable.
+              </p>
+            </div>`;
+        }
+
+        const gridHtml = buildWeeklyGridHTML(finalOffs, false);
+
+        const unschedHtml = unscheduledFinals.length > 0 ? `
+          <div class="section-box">
+            <div class="section-title">
+              <span>📌 Confirmed Courses Without Fixed Weekly Slots (${unscheduledFinals.length})</span>
+            </div>
+            <div class="unsched-grid">
+              ${unscheduledFinals.map((o) => {
+                const pal = getPaletteStyle(o.code);
+                return `
+                  <div class="unsched-item" style="border-left-color:${pal.border};">
+                    <div>
+                      <div style="font-weight:800;font-size:13px;">${esc(o.code)} ${o.division ? `[${esc(o.division)}]` : ""}</div>
+                      <div style="font-size:12px;color:var(--text-secondary);">${esc(o.name)}</div>
+                      <div style="font-size:11px;color:var(--text-muted);">${esc(o.courseType)} · ${esc(formatCategoryShort(o.category))}</div>
+                    </div>
+                    <div style="display:flex;gap:4px;">
+                      <button class="btn btn-sm" data-action="details" data-id="${esc(o.id)}">ℹ</button>
+                      <button class="btn btn-sm" data-action="final" data-id="${esc(o.id)}" title="Move back to Planning">Un-final</button>
+                    </div>
+                  </div>`;
+              }).join("")}
+            </div>
+          </div>` : "";
+
+        const tableHtml = finalOffs.length > 0 ? `
+          <div class="section-box">
+            <div class="section-title">
+              <span>📋 Selected Final Courses (${new Set(finalOffs.map((o) => o.code)).size} courses)</span>
+            </div>
+            <div class="summary-table-wrap">
+              <table class="summary-table">
+                <thead>
+                  <tr>
+                    <th>Course</th>
+                    <th>Name</th>
+                    <th>Slot(s)</th>
+                    <th>Tag / Type</th>
+                    <th>Half</th>
+                    <th>Instructor(s)</th>
+                    <th class="no-print">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${finalOffs.map((o) => {
+                    const pal = getPaletteStyle(o.code);
+                    return `
+                      <tr>
+                        <td style="font-weight:800;white-space:nowrap;">
+                          <span class="color-dot" style="background:${pal.border};"></span>
+                          ${esc(o.code)} ${o.division ? `<span class="badge badge-type">${esc(o.division)}</span>` : ""}
+                        </td>
+                        <td style="font-weight:600;">${esc(o.name)}</td>
+                        <td>${esc(o.mainSlots.join(", "))}</td>
+                        <td>${esc(formatCategoryShort(o.category))} · ${esc(o.courseType)}</td>
+                        <td>${esc(formatDurationShort(o.duration))}</td>
+                        <td>${esc(o.instructors.map((i) => i.name).join(", ") || "TBA")}</td>
+                        <td class="no-print" style="white-space:nowrap;">
+                          <button class="btn btn-sm" data-action="details" data-id="${esc(o.id)}">ℹ</button>
+                          <button class="btn btn-sm" data-action="final" data-id="${esc(o.id)}" title="Keep in Plan as backup">Backup</button>
+                          <button class="btn btn-sm btn-danger-ghost" data-action="plan" data-id="${esc(o.id)}" title="Remove completely">✕</button>
+                        </td>
+                      </tr>`;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>` : "";
+
+        stageEl.innerHTML = emptyNote + gridHtml + unschedHtml + tableHtml;
+      }
+
+      function renderPlanningStage(stageEl) {
+        const plannedOffs = Array.from(state.plannedIds).map((id) => offeringById.get(id)).filter(Boolean);
+
+        document.querySelectorAll("#planModeSeg .seg-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.pmode === state.planMode);
+        });
+        document.querySelectorAll("#bucketScopeSeg .seg-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.bscope === state.bucketScope);
+        });
+        document.getElementById("bucketScopeSeg").style.display =
+          state.planMode === "buckets" ? "inline-flex" : "none";
+
+        const introHtml = `
+          <div class="planning-intro">
+            <div>
+              <b>Planning Phase:</b> Load multiple candidate courses into any slot to compare professors, tags, restrictions, and 1st/2nd-half pairings side-by-side. Star (<b>★</b>) your final pick in each slot while keeping backup choices saved.
+            </div>
+          </div>`;
+
+        if (state.planMode === "grid") {
+          if (plannedOffs.length === 0) {
+            stageEl.innerHTML = introHtml + `
+              <div class="empty-banner">
+                <h3>No courses in your Planning Pool yet</h3>
+                <p>Click <b>+ Add to Plan</b> on as many courses as you like in the left explorer—even multiple courses in the same slot!</p>
+              </div>`;
+            return;
+          }
+          stageEl.innerHTML = introHtml + buildWeeklyGridHTML(plannedOffs, true);
+          return;
+        }
+
+        // Slot Buckets Mode
+        const bucketMap = new Map();
+        PLANNER_DATA.slots.main.forEach((s) => bucketMap.set(s, []));
+
+        plannedOffs.forEach((o) => {
+          const pSlot = o.primarySlot || "Unscheduled";
+          if (!bucketMap.has(pSlot)) bucketMap.set(pSlot, []);
+          bucketMap.get(pSlot).push(o);
+        });
+
+        const slotsToShow = PLANNER_DATA.slots.main.filter((s) =>
+          state.bucketScope === "all" || (bucketMap.get(s) && bucketMap.get(s).length > 0)
+        );
+
+        if (slotsToShow.length === 0) {
+          stageEl.innerHTML = introHtml + `
+            <div class="empty-banner">
+              <h3>Your Planning Board is empty</h3>
+              <p>Add multiple candidate courses per slot using <b>+ Add to Plan</b> on the left, or switch above to <b>All Slots (1–X)</b> to browse slot by slot.</p>
+            </div>`;
+          return;
+        }
+
+        const bucketsHtml = slotsToShow.map((slotKey) => {
+          const items = bucketMap.get(slotKey) || [];
+          // Sort Final first, then code
+          items.sort((a, b) => {
+            const af = state.finalIds.has(a.id) ? 0 : 1;
+            const bf = state.finalIds.has(b.id) ? 0 : 1;
+            return af - bf || a.code.localeCompare(b.code);
+          });
+          const hasFinal = items.some((o) => state.finalIds.has(o.id));
+          const slotTitle = slotKey === "Unscheduled" ? "Unscheduled / Projects" : `Slot ${slotKey}`;
+
+          const cardsHtml = items.length === 0
+            ? `<div class="bucket-empty">No candidates loaded in ${esc(slotTitle)} yet.</div>`
+            : items.map((o) => {
+                const isFinal = state.finalIds.has(o.id);
+                const pal = getPaletteStyle(o.code);
+                const clashes = isFinal ? [] : getClashesWithFinal(o);
+                const halfPairs = isFinal ? [] : getHalfPairWithFinal(o);
+                const extraSlots = o.mainSlots.filter((ms) => ms !== slotKey);
+
+                return `
+                  <div class="cand-card ${isFinal ? "is-final" : ""}" style="border-left-color:${pal.border};">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                      <div class="cc-code-wrap">
+                        <span style="font-weight:800;font-size:13px;">${esc(o.code)}</span>
+                        ${o.division ? `<span class="badge ${o.division === "M" ? "badge-div-minor" : "badge-div-sec"}">${esc(formatDivLabel(o))}</span>` : ""}
+                        ${o.duration !== "FullSemester" ? `<span class="badge badge-half">${esc(formatDurationShort(o.duration))}</span>` : ""}
+                        ${extraSlots.length ? `<span class="badge badge-slot">+ Slot ${esc(extraSlots.join(","))}</span>` : ""}
+                      </div>
+                      <span class="badge badge-type">${esc(formatCategoryShort(o.category))}</span>
+                    </div>
+                    <div style="font-weight:600;font-size:12.5px;">${esc(o.name)}</div>
+                    <div style="font-size:11.2px;color:var(--text-secondary);">
+                      🕒 ${esc(summarizeSessions(o))}<br/>
+                      👤 ${esc(o.instructors.map((i) => i.name).join(", ") || "TBA")}
+                      ${o.regLimit ? ` · Cap ${esc(o.regLimit)}` : ""}
+                      ${o.hasRestrictions ? ` · <span style="color:var(--gold);font-weight:700;">⚠ Restricted</span>` : ""}
+                    </div>
+                    ${clashes.length ? `<div class="cc-clash-note">⚡ Overlaps Final: ${esc(clashes.map((c) => c.code).join(", "))}</div>` : ""}
+                    ${!clashes.length && halfPairs.length ? `<div class="cc-compat-note">✓ Pairs with ${esc(halfPairs.map((c) => c.code).join(", "))}</div>` : ""}
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:3px;">
+                      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                        ${isFinal
+                          ? `<button class="btn btn-sm btn-final active" data-action="final" data-id="${esc(o.id)}">★ Final Pick</button>`
+                          : clashes.length > 0
+                            ? `<button class="btn btn-sm" data-action="swap-final" data-slot="${esc(slotKey)}" data-id="${esc(o.id)}" title="Make this Final and demote clashing Final course to backup">⇄ Swap as Final</button>
+                               <button class="btn btn-sm" data-action="final" data-id="${esc(o.id)}" title="Force both Final (will highlight clash)">+ Force Final</button>`
+                            : `<button class="btn btn-sm" data-action="final" data-id="${esc(o.id)}">☆ Pick as Final</button>`
+                        }
+                      </div>
+                      <div style="display:flex;gap:4px;">
+                        <button class="btn btn-sm" data-action="details" data-id="${esc(o.id)}">ℹ</button>
+                        <button class="btn btn-sm btn-danger-ghost" data-action="plan" data-id="${esc(o.id)}" title="Remove from Plan">✕</button>
+                      </div>
+                    </div>
+                  </div>`;
+              }).join("");
+
+          return `
+            <div class="slot-bucket ${hasFinal ? "has-final" : ""}">
+              <div class="bucket-head">
+                <div>
+                  <div class="bucket-title">
+                    <span>${esc(slotTitle)}</span>
+                    <span class="badge badge-slot">${items.length} option${items.length === 1 ? "" : "s"}</span>
+                    ${hasFinal ? `<span class="badge badge-half">★ Locked</span>` : ""}
+                  </div>
+                  <div style="font-size:11px;color:var(--text-muted);">${esc(SLOT_TIME_HINTS[slotKey] || "")}</div>
+                </div>
+                <button class="btn btn-sm" data-action="jump-slot" data-slot="${esc(slotKey)}" title="Filter left browser to ${esc(slotTitle)}">+ Browse</button>
+              </div>
+              <div class="bucket-body">${cardsHtml}</div>
+            </div>`;
+        }).join("");
+
+        stageEl.innerHTML = introHtml + `<div class="buckets-grid">${bucketsHtml}</div>`;
+      }
+
+      // Course Detail Modal
+      function openDetailModal(id) {
+        const o = offeringById.get(id);
+        if (!o) return;
+        const inPlan = state.plannedIds.has(o.id);
+        const isFinal = state.finalIds.has(o.id);
+
+        document.getElementById("modalBadges").innerHTML = `
+          <span class="badge badge-slot">${esc(o.dept)}</span>
+          ${o.division ? `<span class="badge ${o.division === "M" ? "badge-div-minor" : "badge-div-sec"}">${esc(formatDivLabel(o))}</span>` : ""}
+          ${o.mainSlots.map((s) => `<span class="badge badge-slot">${s === "Unscheduled" ? "Unscheduled" : "Slot " + esc(s)}</span>`).join("")}
+          <span class="badge badge-type">${esc(o.courseType)}</span>
+          <span class="badge badge-half">${esc(formatDurationShort(o.duration))}</span>
+        `;
+        document.getElementById("modalTitle").textContent = `${o.code} — ${o.name}`;
+
+        const sessionsRows = o.sessions.length
+          ? `<table class="summary-table">
+              <thead><tr><th>Day</th><th>Sub-slot</th><th>Time</th><th>Type</th><th>Half</th><th>Venue / Rooms</th></tr></thead>
+              <tbody>
+                ${o.sessions.map((s) => `
+                  <tr>
+                    <td style="font-weight:700;">${esc(s.day)}</td>
+                    <td>${esc(s.subSlot || s.mainSlot)}</td>
+                    <td>${esc(s.start)} – ${esc(s.end)}</td>
+                    <td style="text-transform:capitalize;">${esc(s.kind)}</td>
+                    <td>${esc(formatDurationShort(s.duration))}</td>
+                    <td>${esc(s.rooms.join(", ") || o.venues.join(", ") || "TBA")}</td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>`
+          : `<div style="color:var(--text-muted);font-size:12.5px;">No fixed weekly timetable sessions listed in ASC.</div>`;
+
+        const restHtml = o.restrictions.length
+          ? `<div>
+              <h4 style="font-size:13px;margin-bottom:6px;">Registration Restrictions (${o.restrictions.length})</h4>
+              <div class="summary-table-wrap">
+                <table class="summary-table">
+                  <thead><tr><th>Batch</th><th>Department</th><th>Program</th><th>Allowed</th><th>Overridable</th></tr></thead>
+                  <tbody>
+                    ${o.restrictions.map((r) => `
+                      <tr>
+                        <td>${esc(r.batch)}</td>
+                        <td>${esc(r.dept)}</td>
+                        <td>${esc(r.program)}</td>
+                        <td>${esc(r.allowed)}</td>
+                        <td>${esc(r.overridable)}</td>
+                      </tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>`
+          : "";
+
+        document.getElementById("modalBody").innerHTML = `
+          <div class="detail-grid">
+            <div class="detail-box">
+              <label>Content Category Tag</label>
+              <div style="font-weight:700;">${esc(o.category)}</div>
+            </div>
+            <div class="detail-box">
+              <label>Instructor(s)</label>
+              <div style="font-weight:600;">${esc(o.instructors.map((i) => i.name + (i.role ? ` (${i.role})` : "")).join(", ") || "TBA")}</div>
+            </div>
+            <div class="detail-box">
+              <label>Registration Limit</label>
+              <div style="font-weight:700;">${esc(o.regLimit || "Not specified")}</div>
+            </div>
+            ${o.divDef ? `<div class="detail-box"><label>Division Note</label><div>${esc(o.divDef)}</div></div>` : ""}
+          </div>
+          <div>
+            <h4 style="font-size:13px;margin-bottom:6px;">Weekly Schedule</h4>
+            ${sessionsRows}
+          </div>
+          ${restHtml}
+        `;
+
+        document.getElementById("modalFoot").innerHTML = `
+          <div>
+            ${o.href ? `<a href="${esc(o.href)}" target="_blank" rel="noopener" class="link-btn">Open ASC Course Page ↗</a>` : ""}
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-plan ${inPlan ? "active" : ""}" id="modalPlanBtn">
+              ${inPlan ? "✓ In Plan (Remove)" : "+ Add to Plan"}
+            </button>
+            <button class="btn btn-primary" id="modalFinalBtn">
+              ${isFinal ? "★ Finalized (Move to Backup)" : "★ Confirm for Final Timetable"}
+            </button>
+          </div>
+        `;
+
+        document.getElementById("modalPlanBtn").onclick = () => {
+          togglePlan(o.id);
+          openDetailModal(o.id);
+        };
+        document.getElementById("modalFinalBtn").onclick = () => {
+          toggleFinal(o.id);
+          openDetailModal(o.id);
+        };
+
+        document.getElementById("detailModalBackdrop").classList.add("open");
+      }
+
+      // Offline High-Res HTML5 Canvas PNG Generator
+      function downloadTimetablePNG() {
+        const finalOffs = Array.from(state.finalIds).map((id) => offeringById.get(id)).filter(Boolean);
+        if (finalOffs.length === 0) {
+          showToast("Confirm at least one ★ Final course before downloading the timetable!");
+          return;
+        }
+
+        const isDark = state.theme === "dark";
+        const W = 2200;
+        const pad = 48;
+        const labelW = 110;
+        const gridLeft = pad + labelW;
+        const gridW = W - gridLeft - pad;
+        const headerH = 128;
+
+        // Pre-layout each day to determine dynamic row heights
+        const dayLayouts = DAYS.map((day) => {
+          const evs = [];
+          for (const o of finalOffs) {
+            for (const s of o.sessions) {
+              if (s.day === day) {
+                evs.push({ offering: o, session: s, startMin: s.startMin, endMin: s.endMin, isFinal: true });
+              }
+            }
+          }
+          evs.sort((a, b) => a.startMin - b.startMin);
+          const laid = layoutDayEvents(evs);
+          const lanes = laid.reduce((m, e) => Math.max(m, e._totalLanes), 1);
+          return { day, laid, rowH: Math.max(132, lanes * 96 + 16) };
+        });
+
+        const totalGridH = dayLayouts.reduce((s, d) => s + d.rowH, 0);
+        const summaryRowH = 38;
+        const summaryH = 84 + finalOffs.length * summaryRowH;
+        const H = headerH + 36 + totalGridH + summaryH + pad;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext("2d");
+
+        function roundRect(x, y, w, h, r) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.arcTo(x + w, y, x + w, y + h, r);
+          ctx.arcTo(x + w, y + h, x, y + h, r);
+          ctx.arcTo(x, y + h, x, y, r);
+          ctx.arcTo(x, y, x + w, y, r);
+          ctx.closePath();
+        }
+
+        // Background
+        ctx.fillStyle = isDark ? "#0b101d" : "#f8fafc";
+        ctx.fillRect(0, 0, W, H);
+
+        // Title Banner
+        ctx.fillStyle = isDark ? "#f1f5f9" : "#0f172a";
+        ctx.font = "800 36px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.fillText(`Course Timetable — ${PLANNER_DATA.meta.title}`, pad, 64);
+
+        const uniqueCnt = new Set(finalOffs.map((o) => o.code)).size;
+        const clashCnt = getAllFinalClashPairs().length;
+        ctx.fillStyle = isDark ? "#94a3b8" : "#475569";
+        ctx.font = "600 20px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.fillText(
+          `${uniqueCnt} Confirmed Course${uniqueCnt === 1 ? "" : "s"}  ·  ${clashCnt === 0 ? "Clash-Free" : clashCnt + " Clash(es)"}  ·  Exported ${new Date().toLocaleDateString()}`,
+          pad,
+          98
+        );
+
+        // Time markers
+        const timeY = headerH + 22;
+        ctx.font = "700 17px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.fillStyle = isDark ? "#94a3b8" : "#64748b";
+        ctx.textAlign = "center";
+        for (let m = GRID_START_MIN; m <= GRID_END_MIN; m += 60) {
+          const x = gridLeft + ((m - GRID_START_MIN) / GRID_SPAN_MIN) * gridW;
+          const hh = String(Math.floor(m / 60)).padStart(2, "0") + ":00";
+          ctx.fillText(hh, x, timeY);
+        }
+        ctx.textAlign = "left";
+
+        // Grid Container
+        let curY = headerH + 36;
+        roundRect(pad, curY, W - pad * 2, totalGridH, 14);
+        ctx.fillStyle = isDark ? "#131b2e" : "#ffffff";
+        ctx.fill();
+        ctx.strokeStyle = isDark ? "#26334d" : "#cbd5e1";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Day Rows
+        for (let di = 0; di < dayLayouts.length; di++) {
+          const { day, laid, rowH } = dayLayouts[di];
+          if (di > 0) {
+            ctx.beginPath();
+            ctx.moveTo(pad, curY);
+            ctx.lineTo(W - pad, curY);
+            ctx.strokeStyle = isDark ? "#26334d" : "#e2e8f0";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          }
+
+          // Day label column
+          ctx.fillStyle = isDark ? "#1a253d" : "#f1f5f9";
+          ctx.fillRect(pad + 1, curY + 1, labelW - 1, rowH - 2);
+          ctx.fillStyle = isDark ? "#e2e8f0" : "#334155";
+          ctx.font = "800 22px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(day, pad + labelW / 2, curY + rowH / 2 + 8);
+          ctx.textAlign = "left";
+
+          // Hour gridlines
+          for (let m = GRID_START_MIN; m <= GRID_END_MIN; m += 60) {
+            const x = gridLeft + ((m - GRID_START_MIN) / GRID_SPAN_MIN) * gridW;
+            ctx.beginPath();
+            ctx.moveTo(x, curY);
+            ctx.lineTo(x, curY + rowH);
+            ctx.strokeStyle = isDark ? "#1f2b44" : "#eef2f7";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+
+          // Lunch shading
+          const lx = gridLeft + ((12 * 60 + 30 - GRID_START_MIN) / GRID_SPAN_MIN) * gridW;
+          const lw = (90 / GRID_SPAN_MIN) * gridW;
+          ctx.fillStyle = isDark ? "rgba(148,163,184,0.05)" : "rgba(148,163,184,0.09)";
+          ctx.fillRect(lx, curY + 1, lw, rowH - 2);
+
+          // Event blocks
+          for (const ev of laid) {
+            const o = ev.offering;
+            const s = ev.session;
+            const pal = getPaletteStyle(o.code);
+            const bx = gridLeft + ((s.startMin - GRID_START_MIN) / GRID_SPAN_MIN) * gridW + 3;
+            const bw = ((s.endMin - s.startMin) / GRID_SPAN_MIN) * gridW - 6;
+            const laneH = (rowH - 12) / ev._totalLanes;
+            const by = curY + 6 + ev._lane * laneH;
+            const bh = laneH - 6;
+
+            roundRect(bx, by, bw, bh, 10);
+            ctx.fillStyle = pal.bg;
+            ctx.fill();
+            ctx.strokeStyle = ev._clashesInView ? "#dc2626" : pal.border;
+            ctx.lineWidth = ev._clashesInView ? 3.5 : 2.2;
+            ctx.stroke();
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(bx + 8, by + 4, Math.max(10, bw - 16), bh - 8);
+            ctx.clip();
+
+            ctx.fillStyle = pal.text;
+            ctx.font = "800 18px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+            const headTxt = `${o.code}${o.division ? " [" + o.division + "]" : ""}${s.duration === "FirstHalf" ? " · 1ST HALF" : s.duration === "SecondHalf" ? " · 2ND HALF" : ""}`;
+            ctx.fillText(headTxt, bx + 10, by + 25);
+
+            ctx.font = "600 15px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+            ctx.fillText(o.name, bx + 10, by + 47);
+
+            const roomTxt = s.rooms[0] || o.venues[0] || "";
+            ctx.font = "600 13.5px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+            ctx.fillText(`${s.subSlot || s.mainSlot} · ${s.start}–${s.end}${roomTxt ? " · " + roomTxt : ""}`, bx + 10, by + bh - 10);
+            ctx.restore();
+          }
+
+          curY += rowH;
+        }
+
+        // Course Summary Footer Table
+        curY += 32;
+        ctx.fillStyle = isDark ? "#f1f5f9" : "#0f172a";
+        ctx.font = "800 22px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.fillText("Selected Courses", pad, curY);
+        curY += 18;
+
+        for (const o of finalOffs) {
+          const pal = getPaletteStyle(o.code);
+          ctx.fillStyle = pal.border;
+          ctx.beginPath();
+          ctx.arc(pad + 8, curY + 14, 6, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = isDark ? "#e2e8f0" : "#1e293b";
+          ctx.font = "700 16.5px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+          const line = `${o.code}${o.division ? " [" + o.division + "]" : ""} — ${o.name}   (Slot: ${o.mainSlots.join(", ")} · ${formatDurationShort(o.duration)} · ${formatCategoryShort(o.category)} · ${o.instructors.map((i) => i.name).join(", ") || "TBA"})`;
+          ctx.fillText(line, pad + 24, curY + 20);
+          curY += summaryRowH;
+        }
+
+        const link = document.createElement("a");
+        link.download = `timetable_${PLANNER_DATA.meta.generatedAt.slice(0, 10)}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        showToast("Downloaded high-res timetable PNG!");
+      }
+
+      // RFC 5545 .ics Calendar Generator
+      function downloadICS() {
+        const finalOffs = Array.from(state.finalIds).map((id) => offeringById.get(id)).filter(Boolean);
+        const scheduled = finalOffs.filter((o) => o.sessions.length > 0);
+        if (scheduled.length === 0) {
+          showToast("No scheduled ★ Final courses to export to calendar.");
+          return;
+        }
+
+        // Anchor to next Monday from today
+        const now = new Date();
+        const dayOfWeek = now.getDay(); // 0=Sun..6=Sat
+        const diffToMon = (8 - dayOfWeek) % 7 || 7;
+        const baseMonday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMon);
+
+        const dayMap = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
+        const byDayCode = { Mon: "MO", Tue: "TU", Wed: "WE", Thu: "TH", Fri: "FR", Sat: "SA", Sun: "SU" };
+
+        function fmtICSDate(d, hhmm) {
+          const [hh, mm] = hhmm.split(":");
+          const yyyy = d.getFullYear();
+          const mo = String(d.getMonth() + 1).padStart(2, "0");
+          const dd = String(d.getDate()).padStart(2, "0");
+          return `${yyyy}${mo}${dd}T${hh}${mm}00`;
+        }
+
+        const lines = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//IITB Course Slot Planner//EN",
+          "CALSCALE:GREGORIAN"
+        ];
+
+        scheduled.forEach((o) => {
+          o.sessions.forEach((s, idx) => {
+            const offset = dayMap[s.day] ?? 0;
+            const evDate = new Date(baseMonday.getFullYear(), baseMonday.getMonth(), baseMonday.getDate() + offset);
+            const weeks = s.duration === "FullSemester" ? 14 : 7;
+            const loc = (s.rooms.join(", ") || o.venues.join(", ") || "TBA").replace(/[,;]/g, " ");
+            const summary = `${o.code}${o.division ? " [" + o.division + "]" : ""}: ${o.name}${s.kind === "tutorial" ? " (Tut)" : ""}`;
+            const desc = `Slot: ${s.subSlot || s.mainSlot} | ${formatDurationShort(s.duration)} | Prof: ${o.instructors.map((i) => i.name).join(", ") || "TBA"}`;
+
+            lines.push(
+              "BEGIN:VEVENT",
+              `UID:${o.id.replace(/\s+/g, "_")}_${idx}@slotplanner.local`,
+              `DTSTAMP:${fmtICSDate(now, "09:00")}Z`,
+              `DTSTART:${fmtICSDate(evDate, s.start)}`,
+              `DTEND:${fmtICSDate(evDate, s.end)}`,
+              `RRULE:FREQ=WEEKLY;COUNT=${weeks};BYDAY=${byDayCode[s.day] || "MO"}`,
+              `SUMMARY:${summary}`,
+              `LOCATION:${loc}`,
+              `DESCRIPTION:${desc}`,
+              "END:VEVENT"
+            );
+          });
+        });
+
+        lines.push("END:VCALENDAR");
+        const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "semester_timetable.ics";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Downloaded .ics calendar file!");
+      }
+
+      // JSON Plan Export / Import
+      function exportPlanJSON() {
+        const payload = {
+          app: "IITB Course & Slot Planner",
+          semester: PLANNER_DATA.meta.title,
+          exportedAt: new Date().toISOString(),
+          plannedIds: Array.from(state.plannedIds),
+          finalIds: Array.from(state.finalIds)
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "course_plan_backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Saved course plan JSON backup!");
+      }
+
+      function importPlanJSON(file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(reader.result);
+            if (!Array.isArray(data.plannedIds) && !Array.isArray(data.finalIds)) {
+              showToast("Invalid plan JSON file.");
+              return;
+            }
+            state.plannedIds.clear();
+            state.finalIds.clear();
+            (data.plannedIds || []).forEach((id) => {
+              if (offeringById.has(id)) state.plannedIds.add(id);
+            });
+            (data.finalIds || []).forEach((id) => {
+              if (offeringById.has(id)) {
+                state.finalIds.add(id);
+                state.plannedIds.add(id);
+              }
+            });
+            saveState();
+            renderAll();
+            showToast(`Loaded ${state.finalIds.size} Final & ${state.plannedIds.size} Planned selections!`);
+          } catch (err) {
+            showToast("Failed to parse JSON backup.");
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        document.getElementById("themeToggleBtn").textContent =
+          state.theme === "dark" ? "☀️ Light" : "🌙 Dark";
+      }
+
+      function renderAll() {
+        applyTheme();
+        renderTopStats();
+        renderFilterChips();
+        renderCourseList();
+        renderStage();
+      }
+
+      // Wire Event Listeners
+      function initEvents() {
+        document.getElementById("datasetMetaSub").textContent =
+          `${PLANNER_DATA.meta.uniqueCoursesCount} courses · ${PLANNER_DATA.meta.offeringsCount} sections across ${PLANNER_DATA.meta.sourceFilesCount} depts · Auto-saved locally`;
+
+        // Theme
+        document.getElementById("themeToggleBtn").onclick = () => {
+          state.theme = state.theme === "dark" ? "light" : "dark";
+          saveState();
+          renderAll();
+        };
+
+        // Export dropdown
+        const dd = document.getElementById("exportDropdown");
+        document.getElementById("exportMenuBtn").onclick = (e) => {
+          e.stopPropagation();
+          dd.classList.toggle("open");
+        };
+        document.addEventListener("click", () => dd.classList.remove("open"));
+
+        document.getElementById("dlPngBtn").onclick = downloadTimetablePNG;
+        document.getElementById("dlPdfBtn").onclick = () => {
+          state.activeView = "timetable";
+          renderStage();
+          setTimeout(() => window.print(), 80);
+        };
+        document.getElementById("dlIcsBtn").onclick = downloadICS;
+        document.getElementById("dlJsonBtn").onclick = exportPlanJSON;
+        document.getElementById("importJsonBtn").onclick = () => document.getElementById("importFileInput").click();
+        document.getElementById("importFileInput").onchange = (e) => {
+          if (e.target.files && e.target.files[0]) {
+            importPlanJSON(e.target.files[0]);
+            e.target.value = "";
+          }
+        };
+        document.getElementById("resetPlanBtn").onclick = () => {
+          if (state.plannedIds.size === 0 && state.finalIds.size === 0) {
+            showToast("Your plan is already empty.");
+            return;
+          }
+          if (confirm("Clear all Final and Planned course selections?")) {
+            state.plannedIds.clear();
+            state.finalIds.clear();
+            saveState();
+            renderAll();
+            showToast("Cleared all selections.");
+          }
+        };
+
+        // Search input
+        const searchInput = document.getElementById("searchInput");
+        const clearBtn = document.getElementById("searchClearBtn");
+        searchInput.addEventListener("input", () => {
+          state.filters.query = searchInput.value.trim();
+          clearBtn.style.display = state.filters.query ? "block" : "none";
+          renderFilterChips();
+          renderCourseList();
+        });
+        clearBtn.onclick = () => {
+          searchInput.value = "";
+          state.filters.query = "";
+          clearBtn.style.display = "none";
+          renderFilterChips();
+          renderCourseList();
+        };
+
+        // Keyboard shortcut '/' for search & 'Escape' for modal
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "/" && document.activeElement !== searchInput && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+            e.preventDefault();
+            searchInput.focus();
+          } else if (e.key === "Escape") {
+            document.getElementById("detailModalBackdrop").classList.remove("open");
+            dd.classList.remove("open");
+          }
+        });
+
+        // Scope tabs & Hide clashes
+        document.querySelectorAll(".scope-tab").forEach((btn) => {
+          btn.onclick = () => {
+            state.filters.scope = btn.dataset.scope;
+            renderFilterChips();
+            renderCourseList();
+          };
+        });
+        document.getElementById("hideClashesChk").onchange = (e) => {
+          state.filters.hideClashes = e.target.checked;
+          renderFilterChips();
+          renderCourseList();
+        };
+
+        // Filter collapse & chips delegation
+        document.getElementById("filtersToggleHeader").onclick = () => {
+          const panel = document.getElementById("filtersPanel");
+          panel.classList.toggle("collapsed");
+          document.getElementById("filtersChevron").textContent =
+            panel.classList.contains("collapsed") ? "▸" : "▾";
+        };
+        document.getElementById("toggleSubslotsBtn").onclick = (e) => {
+          e.stopPropagation();
+          state.subslotsOpen = !state.subslotsOpen;
+          renderFilterChips();
+        };
+        document.getElementById("filtersPanel").addEventListener("click", (e) => {
+          const chip = e.target.closest(".f-chip");
+          if (!chip) return;
+          const grp = chip.dataset.fgroup;
+          const val = chip.dataset.fval;
+          const set = state.filters[grp];
+          if (!set) return;
+          if (set.has(val)) set.delete(val);
+          else set.add(val);
+          renderFilterChips();
+          renderCourseList();
+        });
+        document.getElementById("clearFiltersBtn").onclick = resetAllFilters;
+
+        // Course List & Stage event delegation
+        function handleCardAction(e) {
+          const btn = e.target.closest("[data-action]");
+          if (!btn) return;
+          const action = btn.dataset.action;
+          const id = btn.dataset.id;
+          if (action === "plan") togglePlan(id);
+          else if (action === "final") toggleFinal(id);
+          else if (action === "swap-final") swapFinalInBucket(id, btn.dataset.slot);
+          else if (action === "details" || action === "block-click") openDetailModal(id);
+          else if (action === "jump-slot") {
+            const sk = btn.dataset.slot;
+            state.filters.slots.clear();
+            state.filters.slots.add(sk);
+            state.filters.scope = "all";
+            renderFilterChips();
+            renderCourseList();
+            // On mobile switch to browse pane
+            setMobilePane("browse");
+            showToast(`Filtered course list to ${sk === "Unscheduled" ? "Unscheduled" : "Slot " + sk}`);
+          }
+        }
+
+        document.getElementById("courseList").addEventListener("click", handleCardAction);
+        document.getElementById("stageContent").addEventListener("click", handleCardAction);
+
+        // View tabs
+        document.querySelectorAll(".view-tab").forEach((tab) => {
+          tab.onclick = () => {
+            state.activeView = tab.dataset.view;
+            saveState();
+            renderStage();
+          };
+        });
+
+        // Semester half filter
+        document.querySelectorAll("#halfFilterSeg .seg-btn").forEach((btn) => {
+          btn.onclick = () => {
+            state.halfView = btn.dataset.half;
+            document.querySelectorAll("#halfFilterSeg .seg-btn").forEach((b) =>
+              b.classList.toggle("active", b.dataset.half === state.halfView)
+            );
+            renderStage();
+          };
+        });
+
+        // Planning mode controls
+        document.querySelectorAll("#planModeSeg .seg-btn").forEach((btn) => {
+          btn.onclick = () => {
+            state.planMode = btn.dataset.pmode;
+            saveState();
+            renderStage();
+          };
+        });
+        document.querySelectorAll("#bucketScopeSeg .seg-btn").forEach((btn) => {
+          btn.onclick = () => {
+            state.bucketScope = btn.dataset.bscope;
+            renderStage();
+          };
+        });
+
+        // Modal close
+        document.getElementById("modalCloseBtn").onclick = () =>
+          document.getElementById("detailModalBackdrop").classList.remove("open");
+        document.getElementById("detailModalBackdrop").onclick = (e) => {
+          if (e.target.id === "detailModalBackdrop") {
+            e.currentTarget.classList.remove("open");
+          }
+        };
+
+        // Mobile pane toggle
+        const mobBrowse = document.getElementById("mobBrowseBtn");
+        const mobSched = document.getElementById("mobScheduleBtn");
+        function setMobilePane(which) {
+          const sb = document.getElementById("sidebarPane");
+          const st = document.getElementById("stagePane");
+          if (which === "browse") {
+            sb.classList.remove("mobile-hidden");
+            st.classList.add("mobile-hidden");
+            mobBrowse.classList.add("btn-primary");
+            mobSched.classList.remove("btn-primary");
+          } else {
+            sb.classList.add("mobile-hidden");
+            st.classList.remove("mobile-hidden");
+            mobSched.classList.add("btn-primary");
+            mobBrowse.classList.remove("btn-primary");
+          }
+        }
+        mobBrowse.onclick = () => setMobilePane("browse");
+        mobSched.onclick = () => setMobilePane("schedule");
+      }
+
+      loadState();
+      initEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
