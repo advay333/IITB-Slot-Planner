@@ -341,12 +341,14 @@
     }
 
     .search-box {
-      padding: 12px 14px 10px;
+      padding: 10px 12px 8px;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       flex-shrink: 0;
+      position: relative;
+      z-index: 40;
     }
 
     .search-input-wrap {
@@ -357,12 +359,12 @@
 
     .search-input {
       width: 100%;
-      padding: 8px 32px 8px 32px;
+      padding: 7px 30px 7px 30px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background: var(--bg-input);
       color: var(--text-main);
-      font-size: 13px;
+      font-size: 12.8px;
       outline: none;
       transition: border-color 0.15s;
     }
@@ -392,7 +394,7 @@
       display: none;
     }
 
-    .quick-toggles {
+    .filter-bar-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -412,9 +414,9 @@
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 11.5px;
+      font-size: 11.2px;
       font-weight: 600;
-      padding: 3px 8px;
+      padding: 3px 7px;
       border-radius: 4px;
       cursor: pointer;
     }
@@ -425,60 +427,149 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .clash-filter-label {
-      display: inline-flex;
+    /* Compact Multi-Select Popover Filter Dropdowns (Option A) */
+    .popover-btn-group {
+      display: flex;
       align-items: center;
       gap: 5px;
-      font-size: 11.5px;
-      font-weight: 600;
+      flex-wrap: wrap;
+    }
+
+    .pop-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-panel);
       color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
       cursor: pointer;
+      transition: all 0.12s;
       user-select: none;
     }
 
-    .clash-filter-label input {
-      accent-color: var(--accent);
-      cursor: pointer;
+    .pop-trigger:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
     }
 
-    /* Filter Drawer / Panel */
-    .filters-panel {
-      border-bottom: 1px solid var(--border);
-      background: var(--bg-subtle);
-      flex-shrink: 0;
-      max-height: 270px;
+    .pop-trigger.has-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .pop-trigger.open {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pop-cnt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .filter-popover {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      top: calc(100% + 4px);
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      padding: 11px 12px;
+      max-height: 360px;
       overflow-y: auto;
-    }
-
-    .filters-panel.collapsed {
-      max-height: none;
-    }
-
-    .filters-panel.collapsed .filters-body {
       display: none;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 80;
     }
 
-    .filters-header {
-      padding: 7px 14px;
+    .filter-popover.open {
+      display: flex;
+    }
+
+    .quick-tags-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .q-tag {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
       color: var(--text-secondary);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.12s;
       user-select: none;
     }
 
-    .filters-header:hover {
-      background: var(--bg-hover);
+    .q-tag:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
     }
 
-    .filters-body {
-      padding: 4px 14px 12px;
+    .q-tag.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .active-pills-strip {
+      display: none;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 5px 12px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .active-pills-strip.visible {
       display: flex;
-      flex-direction: column;
-      gap: 9px;
+    }
+
+    .active-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid rgba(37, 99, 235, 0.28);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .active-pill:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
     }
 
     .filter-group-title {
@@ -487,7 +578,7 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -501,9 +592,9 @@
 
     .f-chip {
       border: 1px solid var(--border);
-      background: var(--bg-panel);
+      background: var(--bg-subtle);
       color: var(--text-secondary);
-      padding: 2.5px 7.5px;
+      padding: 3px 8px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 600;
@@ -531,22 +622,9 @@
       font-weight: 500;
     }
 
-    .subslot-box {
-      margin-top: 5px;
-      padding: 6px 8px;
-      background: var(--bg-panel);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-sm);
-      display: none;
-    }
-
-    .subslot-box.visible {
-      display: block;
-    }
-
     .results-bar {
-      padding: 6px 14px;
-      font-size: 11.5px;
+      padding: 5px 12px;
+      font-size: 11.2px;
       color: var(--text-muted);
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -1474,7 +1552,7 @@
   <main class="workspace">
     <!-- Left Sidebar: Filters & Course List -->
     <aside class="sidebar" id="sidebarPane">
-      <div class="search-box">
+      <div class="search-box" id="filterBarContainer">
         <div class="search-input-wrap">
           <span class="search-icon">🔍</span>
           <input
@@ -1486,54 +1564,104 @@
           />
           <button class="search-clear" id="searchClearBtn" title="Clear search">✕</button>
         </div>
-        <div class="quick-toggles">
+
+        <!-- Compact Popover Filter Dropdown Row -->
+        <div class="filter-bar-row">
           <div class="scope-tabs">
             <button class="scope-tab active" data-scope="all">All</button>
             <button class="scope-tab" data-scope="planned">In Plan</button>
             <button class="scope-tab" data-scope="final">Final ★</button>
           </div>
-          <label class="clash-filter-label" title="Hide courses whose timings clash with your ★ Final courses">
-            <input type="checkbox" id="hideClashesChk" />
-            Hide Final Clashes
-          </label>
-        </div>
-      </div>
 
-      <!-- Collapsible Multi-Facet Filters -->
-      <div class="filters-panel" id="filtersPanel">
-        <div class="filters-header" id="filtersToggleHeader">
-          <span id="filtersHeaderLabel">🎛️ Filters (Slot, Dept, Tags)</span>
-          <span id="filtersChevron">▾</span>
+          <div class="popover-btn-group">
+            <button class="pop-trigger" data-pop="slotPopover" id="slotPopBtn" title="Filter by Slot &amp; Lab/Extra sub-slots">
+              <span>🕒 Slot</span>
+              <span class="pop-cnt" id="slotPopCnt" style="display:none;">0</span>
+              <span>▾</span>
+            </button>
+            <button class="pop-trigger" data-pop="deptPopover" id="deptPopBtn" title="Filter by Department">
+              <span>🏛️ Dept</span>
+              <span class="pop-cnt" id="deptPopCnt" style="display:none;">0</span>
+              <span>▾</span>
+            </button>
+            <button class="pop-trigger" data-pop="tagsPopover" id="tagsPopBtn" title="Filter by Category Tag, Course Type, Minor/Section, or Semester Half">
+              <span>🏷️ Tags</span>
+              <span class="pop-cnt" id="tagsPopCnt" style="display:none;">0</span>
+              <span>▾</span>
+            </button>
+          </div>
         </div>
-        <div class="filters-body">
+
+        <!-- Quick Exclusion Tag Pills -->
+        <div class="quick-tags-row">
+          <button
+            type="button"
+            class="q-tag"
+            id="hideCandidateTag"
+            title="Don't include courses already in your Plan or whose timings &amp; semester-half overlap any existing candidate in your Plan (compatible 1st/2nd-half pairs stay visible)"
+          >
+            🚫 Hide if Candidate Exists
+          </button>
+          <button
+            type="button"
+            class="q-tag"
+            id="hideClashesTag"
+            title="Hide courses whose timings clash with your ★ Final courses"
+          >
+            ⚡ Hide Final Clashes
+          </button>
+        </div>
+
+        <!-- Popover 1: Slots & Sub-slots -->
+        <div class="filter-popover" id="slotPopover">
           <div>
             <div class="filter-group-title">
-              <span>Slot</span>
-              <button class="link-btn" id="toggleSubslotsBtn" style="font-size:10.5px;">Show L / X Sub-slots</button>
+              <span>Main Slots</span>
+              <button class="link-btn" data-clear-pop="slots" style="font-size:10.5px;">Clear slots</button>
             </div>
             <div class="chip-row" id="slotChips"></div>
-            <div class="subslot-box" id="subslotBox">
-              <div class="filter-group-title" style="margin-bottom:3px;"><span>Lab (L) &amp; Extra (X) Sub-slots</span></div>
-              <div class="chip-row" id="subslotChips"></div>
-            </div>
           </div>
+          <div style="border-top:1px solid var(--border);padding-top:8px;">
+            <div class="filter-group-title">
+              <span>Lab (L) &amp; Extra (X) Sub-slots</span>
+            </div>
+            <div class="chip-row" id="subslotChips"></div>
+          </div>
+        </div>
 
+        <!-- Popover 2: Departments -->
+        <div class="filter-popover" id="deptPopover">
           <div>
-            <div class="filter-group-title"><span>Department</span></div>
+            <div class="filter-group-title">
+              <span>Department</span>
+              <button class="link-btn" data-clear-pop="depts" style="font-size:10.5px;">Clear depts</button>
+            </div>
             <div class="chip-row" id="deptChips"></div>
           </div>
+        </div>
 
+        <!-- Popover 3: Tags, Course Type, Track & Half -->
+        <div class="filter-popover" id="tagsPopover">
           <div>
-            <div class="filter-group-title"><span>Content Category Tag</span></div>
+            <div class="filter-group-title">
+              <span>Content Category Tag</span>
+              <button class="link-btn" data-clear-pop="tags" style="font-size:10.5px;">Clear tags</button>
+            </div>
             <div class="chip-row" id="catChips"></div>
           </div>
-
-          <div>
-            <div class="filter-group-title"><span>Course Type &amp; Track / Half</span></div>
-            <div class="chip-row" id="typeTrackChips"></div>
+          <div style="border-top:1px solid var(--border);padding-top:8px;">
+            <div class="filter-group-title"><span>Course Type</span></div>
+            <div class="chip-row" id="typeChips"></div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:8px;">
+            <div class="filter-group-title"><span>Track / Division &amp; Semester Half</span></div>
+            <div class="chip-row" id="trackHalfChips"></div>
           </div>
         </div>
       </div>
+
+      <!-- Compact Removable Active Filter Chips (only shown when dropdown filters are active) -->
+      <div class="active-pills-strip" id="activePillsStrip"></div>
 
       <div class="results-bar">
         <span id="resultsCountText">Showing 0 courses</span>
@@ -1695,11 +1823,12 @@
         halfView: "all",         // 'all' | 'first' | 'second'
         planMode: "buckets",     // 'buckets' | 'grid'
         bucketScope: "active",   // 'active' | 'all'
-        subslotsOpen: false,
+        openPopover: null,       // 'slotPopover' | 'deptPopover' | 'tagsPopover' | null
         filters: {
           query: "",
           scope: "all",          // 'all' | 'planned' | 'final'
           hideClashes: false,
+          hideCandidateOverlaps: false,
           depts: new Set(),
           slots: new Set(),
           subslots: new Set(),
@@ -1738,6 +1867,12 @@
           if (saved.planMode === "buckets" || saved.planMode === "grid") {
             state.planMode = saved.planMode;
           }
+          if (typeof saved.hideClashes === "boolean") {
+            state.filters.hideClashes = saved.hideClashes;
+          }
+          if (typeof saved.hideCandidateOverlaps === "boolean") {
+            state.filters.hideCandidateOverlaps = saved.hideCandidateOverlaps;
+          }
         } catch (e) {
           console.warn("Could not restore saved state:", e);
         }
@@ -1751,6 +1886,8 @@
             theme: state.theme,
             activeView: state.activeView,
             planMode: state.planMode,
+            hideClashes: state.filters.hideClashes,
+            hideCandidateOverlaps: state.filters.hideCandidateOverlaps,
             plannedIds: Array.from(state.plannedIds),
             finalIds: Array.from(state.finalIds)
           };
@@ -1807,6 +1944,18 @@
           const fo = offeringById.get(fid);
           if (fo && offeringsClash(candidate, fo)) {
             clashing.push(fo);
+          }
+        });
+        return clashing;
+      }
+
+      function getClashesWithPlanned(candidate) {
+        const clashing = [];
+        state.plannedIds.forEach((pid) => {
+          if (pid === candidate.id) return;
+          const po = offeringById.get(pid);
+          if (po && offeringsClash(candidate, po)) {
+            clashing.push(po);
           }
         });
         return clashing;
@@ -2004,6 +2153,11 @@
           if (getClashesWithFinal(o).length > 0) return false;
         }
 
+        if (f.hideCandidateOverlaps) {
+          if (f.scope === "all" && state.plannedIds.has(o.id)) return false;
+          if (!state.plannedIds.has(o.id) && getClashesWithPlanned(o).length > 0) return false;
+        }
+
         return true;
       }
 
@@ -2013,6 +2167,7 @@
           (f.query ? 1 : 0) +
           (f.scope !== "all" ? 1 : 0) +
           (f.hideClashes ? 1 : 0) +
+          (f.hideCandidateOverlaps ? 1 : 0) +
           f.depts.size +
           f.slots.size +
           f.subslots.size +
@@ -2028,6 +2183,7 @@
         f.query = "";
         f.scope = "all";
         f.hideClashes = false;
+        f.hideCandidateOverlaps = false;
         f.depts.clear();
         f.slots.clear();
         f.subslots.clear();
@@ -2037,11 +2193,11 @@
         f.durations.clear();
         document.getElementById("searchInput").value = "";
         document.getElementById("searchClearBtn").style.display = "none";
-        document.getElementById("hideClashesChk").checked = false;
+        saveState();
         renderAll();
       }
 
-      // Build Filter Chips
+      // Build Popover Filter Chips & Active Filter Summary
       function renderFilterChips() {
         const f = state.filters;
 
@@ -2050,32 +2206,50 @@
           btn.classList.toggle("active", btn.dataset.scope === f.scope);
         });
 
-        // Slots
-        const slotEl = document.getElementById("slotChips");
-        slotEl.innerHTML = PLANNER_DATA.slots.main.map((s) => {
+        // Quick exclusion tag pills
+        document.getElementById("hideCandidateTag").classList.toggle("active", f.hideCandidateOverlaps);
+        document.getElementById("hideClashesTag").classList.toggle("active", f.hideClashes);
+
+        // Popover trigger counts & open states
+        const slotActiveCnt = f.slots.size + f.subslots.size;
+        const deptActiveCnt = f.depts.size;
+        const tagsActiveCnt = f.categories.size + f.courseTypes.size + f.divTypes.size + f.durations.size;
+
+        function syncPopBtn(btnId, cntId, popId, cnt) {
+          const btn = document.getElementById(btnId);
+          const cntEl = document.getElementById(cntId);
+          const popEl = document.getElementById(popId);
+          btn.classList.toggle("has-active", cnt > 0);
+          btn.classList.toggle("open", state.openPopover === popId);
+          popEl.classList.toggle("open", state.openPopover === popId);
+          cntEl.style.display = cnt > 0 ? "inline-flex" : "none";
+          cntEl.textContent = cnt;
+        }
+
+        syncPopBtn("slotPopBtn", "slotPopCnt", "slotPopover", slotActiveCnt);
+        syncPopBtn("deptPopBtn", "deptPopCnt", "deptPopover", deptActiveCnt);
+        syncPopBtn("tagsPopBtn", "tagsPopCnt", "tagsPopover", tagsActiveCnt);
+
+        // Slots & Subslots inside slotPopover
+        document.getElementById("slotChips").innerHTML = PLANNER_DATA.slots.main.map((s) => {
           const active = f.slots.has(s) ? "active" : "";
           const label = s === "Unscheduled" ? "TBA / Unsched" : s;
           return `<button class="f-chip ${active}" data-fgroup="slots" data-fval="${esc(s)}" title="${esc(SLOT_TIME_HINTS[s] || s)}">${esc(label)}</button>`;
         }).join("");
 
-        // Subslots
         const allSubs = [...PLANNER_DATA.slots.subL, ...PLANNER_DATA.slots.subX];
-        const subBox = document.getElementById("subslotBox");
-        const shouldShowSub = state.subslotsOpen || f.slots.has("L") || f.slots.has("X") || f.subslots.size > 0;
-        subBox.classList.toggle("visible", shouldShowSub);
-        document.getElementById("toggleSubslotsBtn").textContent = shouldShowSub ? "Hide L / X Sub-slots" : "Show L / X Sub-slots";
         document.getElementById("subslotChips").innerHTML = allSubs.map((ss) => {
           const active = f.subslots.has(ss) ? "active" : "";
           return `<button class="f-chip ${active}" data-fgroup="subslots" data-fval="${esc(ss)}">${esc(ss)}</button>`;
         }).join("");
 
-        // Departments
+        // Departments inside deptPopover
         document.getElementById("deptChips").innerHTML = PLANNER_DATA.departments.map((d) => {
           const active = f.depts.has(d.id) ? "active" : "";
           return `<button class="f-chip ${active}" data-fgroup="depts" data-fval="${esc(d.id)}" title="${esc(d.fullName)} (${esc(d.prefixes.join(", "))})">${esc(d.label)} <span class="cnt">${d.count}</span></button>`;
         }).join("");
 
-        // Content Categories
+        // Categories, Types, Tracks, Durations inside tagsPopover
         const cats = [
           { val: "Interdisciplinary STEM", label: "STEM" },
           { val: "Interdisciplinary HASMED", label: "HASMED" },
@@ -2087,8 +2261,11 @@
           return `<button class="f-chip ${active}" data-fgroup="categories" data-fval="${esc(c.val)}">${esc(c.label)}</button>`;
         }).join("");
 
-        // Course Types + Division Track + Duration
         const types = ["Theory", "Lab", "Project", "Seminar", "Non-credit"];
+        document.getElementById("typeChips").innerHTML = types.map((t) =>
+          `<button class="f-chip ${f.courseTypes.has(t) ? "active" : ""}" data-fgroup="courseTypes" data-fval="${esc(t)}">${esc(t)}</button>`
+        ).join("");
+
         const tracks = [
           { val: "Regular", label: "Regular" },
           { val: "Minor", label: "Minor (M)" },
@@ -2099,16 +2276,28 @@
           { val: "FirstHalf", label: "1st Half" },
           { val: "SecondHalf", label: "2nd Half" }
         ];
-
-        document.getElementById("typeTrackChips").innerHTML = [
-          ...types.map((t) => `<button class="f-chip ${f.courseTypes.has(t) ? "active" : ""}" data-fgroup="courseTypes" data-fval="${esc(t)}">${esc(t)}</button>`),
+        document.getElementById("trackHalfChips").innerHTML = [
           ...tracks.map((tr) => `<button class="f-chip ${f.divTypes.has(tr.val) ? "active" : ""}" data-fgroup="divTypes" data-fval="${esc(tr.val)}">${esc(tr.label)}</button>`),
           ...durs.map((du) => `<button class="f-chip ${f.durations.has(du.val) ? "active" : ""}" data-fgroup="durations" data-fval="${esc(du.val)}">${esc(du.label)}</button>`)
         ].join("");
 
+        // Active removable filter summary pills (shown below bar only when dropdown filters are active)
+        const pills = [];
+        f.slots.forEach((v) => pills.push({ grp: "slots", val: v, label: v === "Unscheduled" ? "Unsched" : `Slot ${v}` }));
+        f.subslots.forEach((v) => pills.push({ grp: "subslots", val: v, label: v }));
+        f.depts.forEach((v) => pills.push({ grp: "depts", val: v, label: v }));
+        f.categories.forEach((v) => pills.push({ grp: "categories", val: v, label: formatCategoryShort(v) }));
+        f.courseTypes.forEach((v) => pills.push({ grp: "courseTypes", val: v, label: v }));
+        f.divTypes.forEach((v) => pills.push({ grp: "divTypes", val: v, label: v === "Minor" ? "Minor (M)" : v }));
+        f.durations.forEach((v) => pills.push({ grp: "durations", val: v, label: formatDurationShort(v) }));
+
+        const stripEl = document.getElementById("activePillsStrip");
+        stripEl.classList.toggle("visible", pills.length > 0);
+        stripEl.innerHTML = pills.map((p) =>
+          `<button class="active-pill" data-remove-grp="${esc(p.grp)}" data-remove-val="${esc(p.val)}" title="Remove filter">${esc(p.label)} ✕</button>`
+        ).join("");
+
         const activeCnt = countActiveFilters();
-        document.getElementById("filtersHeaderLabel").textContent =
-          activeCnt > 0 ? `🎛️ Filters (${activeCnt} active)` : "🎛️ Filters (Slot, Dept, Tags)";
         document.getElementById("clearFiltersBtn").style.display = activeCnt > 0 ? "inline" : "none";
       }
 
@@ -3107,13 +3296,19 @@
           renderAll();
         };
 
-        // Export dropdown
+        // Export dropdown & filter popovers close on outside click
         const dd = document.getElementById("exportDropdown");
         document.getElementById("exportMenuBtn").onclick = (e) => {
           e.stopPropagation();
           dd.classList.toggle("open");
         };
-        document.addEventListener("click", () => dd.classList.remove("open"));
+        document.addEventListener("click", (e) => {
+          dd.classList.remove("open");
+          if (state.openPopover && !e.target.closest("#filterBarContainer")) {
+            state.openPopover = null;
+            renderFilterChips();
+          }
+        });
 
         document.getElementById("dlPngBtn").onclick = downloadTimetablePNG;
         document.getElementById("dlPdfBtn").onclick = () => {
@@ -3169,10 +3364,14 @@
           } else if (e.key === "Escape") {
             document.getElementById("detailModalBackdrop").classList.remove("open");
             dd.classList.remove("open");
+            if (state.openPopover) {
+              state.openPopover = null;
+              renderFilterChips();
+            }
           }
         });
 
-        // Scope tabs & Hide clashes
+        // Scope tabs & Quick exclusion tag pills
         document.querySelectorAll(".scope-tab").forEach((btn) => {
           btn.onclick = () => {
             state.filters.scope = btn.dataset.scope;
@@ -3180,27 +3379,53 @@
             renderCourseList();
           };
         });
-        document.getElementById("hideClashesChk").onchange = (e) => {
-          state.filters.hideClashes = e.target.checked;
+        document.getElementById("hideCandidateTag").onclick = () => {
+          state.filters.hideCandidateOverlaps = !state.filters.hideCandidateOverlaps;
+          saveState();
+          renderFilterChips();
+          renderCourseList();
+        };
+        document.getElementById("hideClashesTag").onclick = () => {
+          state.filters.hideClashes = !state.filters.hideClashes;
+          saveState();
           renderFilterChips();
           renderCourseList();
         };
 
-        // Filter collapse & chips delegation
-        document.getElementById("filtersToggleHeader").onclick = () => {
-          const panel = document.getElementById("filtersPanel");
-          panel.classList.toggle("collapsed");
-          document.getElementById("filtersChevron").textContent =
-            panel.classList.contains("collapsed") ? "▸" : "▾";
-        };
-        document.getElementById("toggleSubslotsBtn").onclick = (e) => {
-          e.stopPropagation();
-          state.subslotsOpen = !state.subslotsOpen;
-          renderFilterChips();
-        };
-        document.getElementById("filtersPanel").addEventListener("click", (e) => {
+        // Popover triggers, chip toggles, clear buttons, and active pill removal
+        document.querySelectorAll(".pop-trigger").forEach((btn) => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            const targetPop = btn.dataset.pop;
+            state.openPopover = state.openPopover === targetPop ? null : targetPop;
+            renderFilterChips();
+          };
+        });
+
+        document.getElementById("filterBarContainer").addEventListener("click", (e) => {
+          const clearPopBtn = e.target.closest("[data-clear-pop]");
+          if (clearPopBtn) {
+            e.stopPropagation();
+            const which = clearPopBtn.dataset.clearPop;
+            if (which === "slots") {
+              state.filters.slots.clear();
+              state.filters.subslots.clear();
+            } else if (which === "depts") {
+              state.filters.depts.clear();
+            } else if (which === "tags") {
+              state.filters.categories.clear();
+              state.filters.courseTypes.clear();
+              state.filters.divTypes.clear();
+              state.filters.durations.clear();
+            }
+            renderFilterChips();
+            renderCourseList();
+            return;
+          }
+
           const chip = e.target.closest(".f-chip");
           if (!chip) return;
+          e.stopPropagation();
           const grp = chip.dataset.fgroup;
           const val = chip.dataset.fval;
           const set = state.filters[grp];
@@ -3210,6 +3435,18 @@
           renderFilterChips();
           renderCourseList();
         });
+
+        document.getElementById("activePillsStrip").addEventListener("click", (e) => {
+          const pill = e.target.closest("[data-remove-grp]");
+          if (!pill) return;
+          const set = state.filters[pill.dataset.removeGrp];
+          if (set) {
+            set.delete(pill.dataset.removeVal);
+            renderFilterChips();
+            renderCourseList();
+          }
+        });
+
         document.getElementById("clearFiltersBtn").onclick = resetAllFilters;
 
         // Course List & Stage event delegation
@@ -3227,11 +3464,30 @@
             state.filters.slots.clear();
             state.filters.slots.add(sk);
             state.filters.scope = "all";
+            state.openPopover = null;
+
+            // If user explicitly clicks '+ Browse' on an occupied slot bucket, unpause candidate exclusion so options show
+            let unpaused = false;
+            if (state.filters.hideCandidateOverlaps) {
+              const slotHasCandidate = Array.from(state.plannedIds).some((pid) => {
+                const po = offeringById.get(pid);
+                return po && po.mainSlots.includes(sk);
+              });
+              if (slotHasCandidate) {
+                state.filters.hideCandidateOverlaps = false;
+                unpaused = true;
+                saveState();
+              }
+            }
+
             renderFilterChips();
             renderCourseList();
-            // On mobile switch to browse pane
             setMobilePane("browse");
-            showToast(`Filtered course list to ${sk === "Unscheduled" ? "Unscheduled" : "Slot " + sk}`);
+            showToast(
+              unpaused
+                ? `Filtered to ${sk === "Unscheduled" ? "Unscheduled" : "Slot " + sk} (turned off 'Hide if Candidate Exists' to show slot options)`
+                : `Filtered course list to ${sk === "Unscheduled" ? "Unscheduled" : "Slot " + sk}`
+            );
           }
         }
 
